@@ -1,0 +1,13 @@
+.git/
+.DS_Store
+**/.DS_Store
+.taste-skill/
+shots/
+assets/photos/
+assets/objects/
+assets/scenes/
+assets/icons/demo/
+assets/icons/demo.html
+assets/layout/img/
+assets/moments/_demo/
+assets/starter.html

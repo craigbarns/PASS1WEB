@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Confidentialité : PASS1</title>
-<meta name="description" content="Traitement des données d’agence, cloisonnement multi-tenant et sécurité des connecteurs dans PASS1.">
+<meta name="description" content="Quelles données PASS1 traite, pourquoi, qui y accède et comment les exporter ou les supprimer.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f6f7f4">
 <meta name="site-kind" content="software">
@@ -44,32 +44,51 @@ main.doc-page { padding: calc(var(--nav) + var(--s-8)) 0 var(--s-9); }
       PASS1
     </a>
     <div class="nav__actions">
-      <a class="link" href="guide.html">Notice</a>
-      <a class="link" href="index.html">Retour à PASS1</a>
+      <a class="link" href="guide.html">Guide</a>
+      <a class="link" href="index.html">Retour au site</a>
     </div>
   </div>
 </header>
 <main id="top" class="doc-page">
   <div class="wrap">
-    <h1>Confidentialité des données d’agence</h1>
-    <p class="t-lead muted">PASS1 · PASS FORMATION · État de la Vague 6 (bêta privée)</p>
+    <h1>Confidentialité</h1>
+    <p class="t-lead muted">PASS1 · PASS FORMATION · mise à jour le 13 décembre 2026</p>
     <div class="doc-body">
       <section>
-        <h2>Cloisonnement multi-tenant</h2>
-        <p>Chaque espace agence est isolé en base de données par identifiant d’agence et de conseiller. Rejoindre une agence existante exige un jeton d’invitation nominatif scellé en SHA-256 (validité par défaut de 72 heures).</p>
+        <h2>Qui est responsable</h2>
+        <p>PASS FORMATION, éditeur de PASS1 (voir les <a class="link" href="mentions-legales.html">mentions légales</a>).</p>
       </section>
       <section>
-        <h2>Connecteurs de messagerie et validations humaines</h2>
-        <p>Les connecteurs Gmail et Microsoft Entra ID sont facultatifs. Leurs jetons OAuth sont chiffrés au repos par clé Fernet. Aucun e-mail n’est envoyé automatiquement : l’outil d’envoi crée une demande d’approbation scellée en SHA-256 nécessitant une validation explicite.</p>
+        <h2>Les données traitées</h2>
+        <p><b>Votre compte</b> : nom, e-mail professionnel, agence, mot de passe (jamais stocké en clair).</p>
+        <p><b>Votre travail dans PASS1</b> : fiches clients, débriefs dictés ou écrits, relances, dossiers vendeurs et annonces que vous créez.</p>
+        <p><b>Votre boîte mail</b>, si vous la branchez : les identifiants sont chiffrés et servent uniquement à préparer et envoyer les e-mails que vous validez.</p>
+        <p><b>Le formulaire « Être rappelé »</b> du site : nom, e-mail, agence, nombre de conseillers et votre message.</p>
       </section>
       <section>
-        <h2>Mode hors connexion et cache navigateur</h2>
-        <p>Le service worker précache uniquement les ressources statiques de l’interface et exclut les réponses d’API. Les brouillons de débrief saisis hors ligne restent dans l’onglet actif et sont effacés après traitement ou déconnexion.</p>
+        <h2>Pourquoi</h2>
+        <p>Faire fonctionner PASS1 : analyser vos débriefs, préparer vos relances et vos documents.</p>
+        <p>Vous recontacter lorsque vous avez rempli le formulaire du site. Aucune revente, aucune publicité.</p>
       </section>
       <section>
-        <h2>Vérifications préalables au pilote</h2>
-        <p>Les contrats de sous-traitance, la localisation effective des fournisseurs de modèles, les durées de conservation et les procédures d’export ou de suppression RGPD sont validés avec chaque réseau avant toute mise en production avec des données clients réelles.</p>
+        <h2>Qui y a accès</h2>
+        <p>Vous et les responsables de votre agence. Les autres agences n’ont jamais accès à votre fichier.</p>
+        <p>Pour fonctionner, PASS1 s’appuie sur des prestataires : l’hébergeur Railway (États-Unis) et des fournisseurs de modèles d’intelligence artificielle qui analysent les textes que vous dictez ou saisissez. Ils agissent pour le compte de PASS FORMATION et ne peuvent pas utiliser vos données pour leur propre compte.</p>
       </section>
+      <section>
+        <h2>Aucun envoi sans vous</h2>
+        <p>PASS1 ne contacte jamais vos clients de lui-même. Chaque e-mail est un brouillon qui ne part qu’après votre accord.</p>
+      </section>
+      <section>
+        <h2>Durée de conservation</h2>
+        <p>Les données de votre compte sont conservées tant que votre compte existe. Les demandes reçues par le formulaire sont conservées au plus trois ans après le dernier échange.</p>
+      </section>
+      <section>
+        <h2>Vos droits</h2>
+        <p>Depuis les Réglages de PASS1, vous pouvez exporter toutes vos données ou supprimer votre compte à tout moment.</p>
+        <p>Vous pouvez aussi demander l’accès, la rectification, l’effacement ou la limitation de vos données en écrivant à [à compléter]. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (cnil.fr).</p>
+      </section>
+      <p class="t-small muted">Voir aussi : <a class="link" href="mentions-legales.html">Mentions légales</a> · <a class="link" href="privacy.html">Confidentialité</a> · <a class="link" href="terms.html">Conditions d’utilisation</a></p>
     </div>
   </div>
 </main>

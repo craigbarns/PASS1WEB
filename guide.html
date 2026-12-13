@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Notice d’utilisation : PASS1</title>
-<meta name="description" content="Guide complet pas à pas pour utiliser PASS1 : démarrage, 7 univers, débrief hors ligne, relances, prospection DPE-DVF, livrables, coach et pilotage d’agence.">
+<title>Guide d’utilisation : PASS1</title>
+<meta name="description" content="Guide pas à pas de PASS1 : créer son compte, débriefer un rendez-vous, corriger un débrief, relancer ses clients, dossier vendeur, annonce, Formation et boîte mail.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f6f7f4">
-<link rel="canonical" href="https://pass1.fr/guide.html">
+<link rel="canonical" href="https://web-production-15dd9981.up.railway.app/guide.html">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,7 +128,8 @@ main.guide-page { padding: calc(var(--nav) + var(--s-7)) 0 var(--s-9); }
       PASS1
     </a>
     <div class="nav__actions">
-      <a class="link" href="index.html">Retour au site PASS1</a>
+      <a class="link" href="index.html">Retour au site</a>
+      <a class="btn btn--primary" href="https://pass1-app-production.up.railway.app/">Ouvrir PASS1</a>
     </div>
   </div>
 </header>
@@ -137,300 +138,216 @@ main.guide-page { padding: calc(var(--nav) + var(--s-7)) 0 var(--s-9); }
   <div class="wrap">
     <div class="guide-hero">
       <div class="guide-hero__meta">
-        <span>Notice d’utilisation · Vague 6 (bêta privée)</span>
+        <span>Guide d’utilisation · bêta ouverte</span>
         <span>·</span>
-        <span>PASS FORMATION · pass1.fr</span>
+        <span>PASS FORMATION · mis à jour le 13 décembre 2026</span>
       </div>
       <h1>Guide d’utilisation de PASS1</h1>
-      <p class="guide-hero__lead">Mode d’emploi complet pour les conseillers immobiliers et responsables d’agence : premier accès, navigation dans les 7 univers, débrief hors ligne, relances, prospection DPE-DVF, livrables, entraînement commercial et pilotage d’équipe.</p>
+      <p class="guide-hero__lead">Tout ce qu’il faut pour bien démarrer : créer son compte, débriefer un rendez-vous, relancer ses clients, préparer un dossier vendeur, s’entraîner et brancher sa boîte mail.</p>
       <div class="guide-hero__actions">
-        <button class="btn btn--primary" type="button" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
-        <a class="btn btn--secondary" href="index.html#pilote">Demander un pilote</a>
+        <a class="btn btn--primary" href="https://pass1-app-production.up.railway.app/">Ouvrir PASS1</a>
+        <button class="btn btn--secondary" type="button" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
       </div>
     </div>
 
     <div class="guide-layout">
-      <nav class="guide-toc" aria-label="Sommaire de la notice">
+      <nav class="guide-toc" aria-label="Sommaire du guide">
         <div class="guide-toc__title">Sommaire</div>
-        <a href="#demarrage">1. Démarrage &amp; installation</a>
-        <a href="#navigation">2. Les 7 univers et 21 vues</a>
-        <a href="#journee">3. Ma journée &amp; priorités</a>
-        <a href="#debrief">4. Débrief &amp; mode hors ligne</a>
-        <a href="#relances">5. Relances, prospection &amp; livrables</a>
-        <a href="#coach">6. Mon coach &amp; révisions</a>
-        <a href="#equipe">7. Messagerie &amp; pilotage agence</a>
-        <a href="#securite">8. Raccourcis, sécurité &amp; limites</a>
+        <a href="#demarrage">1. Créer son compte</a>
+        <a href="#navigation">2. Les six rubriques</a>
+        <a href="#journee">3. Aujourd’hui</a>
+        <a href="#debrief">4. Débriefer un rendez-vous</a>
+        <a href="#relances">5. Clients, dossier et annonce</a>
+        <a href="#coach">6. Formation</a>
+        <a href="#equipe">7. Boîte mail et équipe</a>
+        <a href="#securite">8. Repères pratiques</a>
       </nav>
 
       <div class="guide-body">
         <!-- 1. DÉMARRAGE -->
         <section class="guide-sec" id="demarrage">
           <span class="guide-sec__kicker">01 · PREMIER ACCÈS</span>
-          <h2>Créer son accès et installer PASS1</h2>
-          <p>PASS1 fonctionne en complément de votre CRM immobilier : vous conservez vos outils réseau habituels et utilisez PASS1 pour préparer vos visites, relances, livrables et entraînements.</p>
+          <h2>Créer son compte et installer PASS1</h2>
+          <p>PASS1 travaille à côté de votre logiciel de transaction : vous gardez vos outils habituels et utilisez PASS1 pour vos débriefs, vos relances, vos dossiers vendeurs et vos entraînements.</p>
 
           <ol class="guide-steps">
             <li>
               <div>
-                <strong>Rejoindre votre agence sur invitation</strong>
-                Ouvrez le lien d’invitation transmis par votre direction (<span class="guide-kbd">https://pass1.fr/#invite=…</span>). Chaque jeton est valable <strong>72 heures</strong> par défaut et vous rattache automatiquement à l’espace cloisonné de votre agence.
+                <strong>Créer votre compte</strong>
+                Ouvrez <a class="link" href="https://pass1-app-production.up.railway.app/">PASS1</a>, indiquez votre nom, votre e-mail professionnel, un mot de passe et, si vous le souhaitez, le nom de votre agence. Si votre responsable vous a envoyé une invitation, ouvrez plutôt son lien : vous rejoindrez directement l’espace de votre agence.
               </div>
             </li>
             <li>
               <div>
-                <strong>Compléter l’assistant d’accueil (≈ 3 minutes)</strong>
-                Renseignez les 5 étapes proposées une seule fois (modifiables ensuite dans <em>Réglages → Mon profil &amp; style</em>) : <em>Votre activité</em> (mandataire, conseiller ou directeur, années d’expérience), <em>Votre secteur</em> (ville / zone), <em>Vos objectifs</em> (mandats, exclusivités, administratif, relances, révisions ALUR), <em>Votre style</em> (point prioritaire, ton, signature) et <em>Votre fichier</em> (outils actuels et import CSV facultatif).
+                <strong>Répondre aux questions d’accueil (3 minutes)</strong>
+                Votre activité, votre secteur, vos objectifs et votre façon d’écrire. PASS1 s’en sert pour rédiger à votre manière. Tout reste modifiable dans <em>Réglages → Mon profil &amp; style</em>.
               </div>
             </li>
             <li>
               <div>
-                <strong>Installer l’application sur téléphone ou ordinateur (PWA)</strong>
-                Cliquez sur <strong>Installer l’application</strong> en bas de la barre latérale (ou « Ajouter à l’écran d’accueil » sur iOS/Android). L’icône lune/soleil en haut à droite bascule entre le mode clair et le mode sombre.
+                <strong>Installer PASS1 sur votre téléphone</strong>
+                Ouvrez PASS1 dans le navigateur de votre téléphone, puis « Ajouter à l’écran d’accueil » (Safari sur iPhone, Chrome sur Android). PASS1 s’ouvre ensuite comme une application.
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- 2. NAVIGATION -->
+        <section class="guide-sec" id="navigation">
+          <span class="guide-sec__kicker">02 · SE REPÉRER</span>
+          <h2>Les six rubriques</h2>
+          <p>Le menu de gauche (ou la barre du bas sur téléphone) donne accès à six rubriques. Le bouton <strong>Parler à PASS1</strong> (micro central sur téléphone) est toujours à portée de main.</p>
+
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr><th>Rubrique</th><th>À quoi elle sert</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Aujourd’hui</strong></td><td>Par où commencer, vos relances de la semaine, votre briefing audio et les e-mails qui attendent votre accord (<em>À valider</em>).</td></tr>
+                <tr><td><strong>Débrief</strong></td><td>Dicter ou écrire vos notes après un rendez-vous. PASS1 met à jour la fiche, programme les relances et rédige l’e-mail de suivi.</td></tr>
+                <tr><td><strong>Clients</strong></td><td>Votre fichier vendeurs et acquéreurs, l’historique de chaque échange et les relances à faire.</td></tr>
+                <tr><td><strong>Dossier &amp; estimation</strong></td><td>Dossier vendeur en PDF avec les ventes réelles autour du bien, annonce avec mentions obligatoires vérifiées, présentations.</td></tr>
+                <tr><td><strong>Copilote</strong></td><td>Posez une question, faites rédiger un courrier ou un SMS, calculez des frais de notaire, à l’écrit ou à voix haute.</td></tr>
+                <tr><td><strong>Formation</strong></td><td>Jeux de rôle face à un client fictif, modules de révision et argumentaires partagés par votre équipe.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Retrouver un client en deux secondes</h3>
+          <p>Appuyez sur <span class="guide-kbd">⌘ K</span> (Mac) ou <span class="guide-kbd">Ctrl K</span> (Windows), ou touchez la loupe sur téléphone, puis tapez un nom, une ville, un numéro ou un e-mail.</p>
+
+          <figure class="guide-shot">
+            <img src="captures/pass1-accueil-lg.jpg?v=2" width="1280" height="800" loading="lazy" decoding="async" alt="Écran Aujourd’hui de PASS1 avec le menu à six rubriques, le briefing du jour et le client à rappeler en priorité">
+          </figure>
+        </section>
+
+        <!-- 3. AUJOURD'HUI -->
+        <section class="guide-sec" id="journee">
+          <span class="guide-sec__kicker">03 · CHAQUE MATIN</span>
+          <h2>Aujourd’hui : savoir par où commencer</h2>
+          <ul>
+            <li><strong>Par où commencer</strong> : le client le plus urgent, avec un bouton pour ouvrir sa fiche.</li>
+            <li><strong>Écouter mon briefing</strong> : votre journée lue à voix haute, pratique en voiture.</li>
+            <li><strong>Mes relances</strong> : l’agenda de la semaine. Ajoutez une relance avec <em>Planifier</em>, ou exportez-les vers votre agenda (fichier .ics).</li>
+            <li><strong>À valider</strong> : les e-mails préparés par PASS1 qui attendent votre accord avant de partir.</li>
+          </ul>
+        </section>
+
+        <!-- 4. DÉBRIEF -->
+        <section class="guide-sec" id="debrief">
+          <span class="guide-sec__kicker">04 · APRÈS LE RENDEZ-VOUS</span>
+          <h2>Débriefer un rendez-vous</h2>
+          <ol class="guide-steps">
+            <li>
+              <div>
+                <strong>Choisir le format</strong>
+                <em>Débrief RDV complet</em> après une estimation ou un rendez-vous vendeur, <em>Sortie de visite 30 s</em> pour un retour rapide d’acquéreur.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Dicter ou écrire</strong>
+                Touchez <strong>Dicter mes notes</strong> et parlez naturellement : qui, quel bien, quel prix, ce qui bloque, quand rappeler. Vous pouvez aussi taper le texte. Choisissez le client concerné ou laissez PASS1 le reconnaître.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Traiter mon débrief</strong>
+                PASS1 crée ou met à jour la fiche client, programme les relances, rédige l’e-mail de suivi en brouillon et vous donne un conseil pour le prochain rendez-vous.
               </div>
             </li>
           </ol>
 
           <div class="guide-callout">
-            <strong>Première connexion requise avant le terrain</strong>
-            <p>Ouvrez PASS1 une première fois avec du réseau afin que le navigateur précharge les 98 ressources statiques de l’interface. Vous pourrez ensuite saisir un débrief même sans connexion.</p>
-          </div>
-        </section>
-
-        <!-- 2. NAVIGATION -->
-        <section class="guide-sec" id="navigation">
-          <span class="guide-sec__kicker">02 · REPERAGE</span>
-          <h2>Les 7 univers et leurs 21 vues</h2>
-          <p>La barre latérale regroupe toute l’application en 7 univers. Chaque univers mémorise votre dernier sous-onglet consulté (sauf <em>Aujourd’hui</em> et <em>Mon copilote</em> qui reviennent toujours à leur écran principal). Sur mobile, la barre inférieure donne accès en un geste à <strong>Aujourd’hui</strong>, <strong>Affaires</strong>, le micro central <strong>Parler</strong>, <strong>Prospection</strong> et <strong>Copilote</strong>.</p>
-
-          <div class="guide-table-wrap">
-            <table class="guide-table">
-              <thead>
-                <tr>
-                  <th>Univers</th>
-                  <th>Vues incluses</th>
-                  <th>Usage au quotidien</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Aujourd’hui</strong></td>
-                  <td>Ma journée · À valider · Veilles automatiques</td>
-                  <td>Briefing audio matinal, 3 priorités max, approbations HITL en attente, veilles de fond.</td>
-                </tr>
-                <tr>
-                  <td><strong>Mon copilote</strong></td>
-                  <td>Conversation · Assistants spécialisés</td>
-                  <td>Dialogue écrit ou dicté (<em>Parler à PASS1</em>) et assistants dédiés (juriste, rédacteur…).</td>
-                </tr>
-                <tr>
-                  <td><strong>Prospection</strong></td>
-                  <td>Opportunités · Prix de mon secteur</td>
-                  <td>Radar d’opportunités DPE · DVF et consultation des ventes immobilières réelles du secteur.</td>
-                </tr>
-                <tr>
-                  <td><strong>Mes affaires</strong></td>
-                  <td>Clients &amp; relances · Débrief de RDV · Affaires en cours</td>
-                  <td>Fichier vendeurs/acquéreurs, agenda de relances, débrief complet ou 30 s, suivi mandat → acte.</td>
-                </tr>
-                <tr>
-                  <td><strong>Documents</strong></td>
-                  <td>Dossier vendeur · Annonce · Présentations &amp; plaquettes · Calculs &amp; messages</td>
-                  <td>Génération PDF/slides, relecture des mentions obligatoires, 5 calculateurs (notaire, prêt, net vendeur, rendement, rétroplanning) et studio SMS/e-mail.</td>
-                </tr>
-                <tr>
-                  <td><strong>Mon coach</strong></td>
-                  <td>Entraînement oral · Modules et révisions · Argumentaires d’équipe</td>
-                  <td>Simulations écrites notées sur 4 axes, révisions espacées Rust FSRS, argumentaires partagés.</td>
-                </tr>
-                <tr>
-                  <td><strong>Réglages</strong></td>
-                  <td>Mon profil &amp; style · Équipe · Messagerie · Confidentialité</td>
-                  <td>Mémoire bi-temporelle, invitations &amp; bilan pilote, connecteurs Gmail/Microsoft Entra ID, RGPD.</td>
-                </tr>
-              </tbody>
-            </table>
+            <strong>La dictée a mal compris un nom, un prix ou une date ?</strong>
+            <p>Cliquez sur <strong>Corriger le débrief</strong> (ou sur <em>Corriger</em> dans l’historique des débriefs), modifiez le texte puis <strong>Retraiter le débrief corrigé</strong>. PASS1 annule ce que la première version avait créé (fiche en double, relances, e-mail) et refait tout à partir du texte corrigé.</p>
           </div>
 
-          <h3>Retrouver instantanément un client ou un écran</h3>
-          <p>Appuyez sur <span class="guide-kbd">⌘ K</span> (Mac) ou <span class="guide-kbd">Ctrl K</span> (Windows/Linux), ou cliquez sur la barre de recherche en haut à droite, puis tapez un <strong>nom, une ville, un numéro de téléphone, une adresse e-mail ou le nom d’une vue</strong>.</p>
-
-          <figure class="guide-shot">
-            <img src="captures/pass1-accueil-lg.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Écran Aujourd’hui de PASS1 avec les 7 univers dans la colonne de gauche, la recherche ⌘ K en haut à droite et les priorités du matin">
-          </figure>
-        </section>
-
-        <!-- 3. MA JOURNÉE -->
-        <section class="guide-sec" id="journee">
-          <span class="guide-sec__kicker">03 · RITUEL MATINAL</span>
-          <h2>Utiliser Ma journée et les priorités</h2>
-          <p>À l’ouverture, <strong>Aujourd’hui → Ma journée</strong> synthétise votre journée sans vous noyer sous les notifications :</p>
-          <ul class="guide-list">
-            <li><strong>Écouter mon briefing :</strong> lance la lecture vocale de vos priorités du matin (vous pouvez aussi cliquer sur <em>Demander au copilote</em> pour poser une question libre).</li>
-            <li><strong>Par où commencer (3 suggestions maximum) :</strong> PASS1 affiche au plus trois actions classées par urgence (les échéances d’agenda priment sur les pistes et sur l’entraînement), avec leur source (agenda, fiche inactive depuis 14 jours, mandat simple actif, objectif déclaré).</li>
-            <li><strong>Lire la réserve hors PASS1 :</strong> lorsqu’un mandat n’a aucun échange enregistré dans PASS1 depuis 14 jours, l’interface vous rappelle de vérifier vos échanges éventuels dans votre CRM ou votre téléphone avant de relancer.</li>
-            <li><strong>Boutons d’action directe :</strong> <em>Préparer la relance</em> ouvre un brouillon modifiable, <em>Rappeler demain</em> décale l’échéance, <em>Fait</em> enregistre votre déclaration de réalisation et <em>Voir la fiche</em> ouvre directement le dossier client.</li>
-            <li><strong>Onglet À valider :</strong> regroupe toutes les actions sensibles demandées au copilote (notamment un envoi d’e-mail) qui attendent votre approbation explicite avant exécution.</li>
-          </ul>
-        </section>
-
-        <!-- 4. DÉBRIEF & HORS LIGNE -->
-        <section class="guide-sec" id="debrief">
-          <span class="guide-sec__kicker">04 · SUR LE TERRAIN</span>
-          <h2>Débriefer un rendez-vous (en ligne ou hors connexion)</h2>
-          <p>Dès la sortie d’une estimation ou d’une visite, ouvrez <strong>Mes affaires → Débrief de RDV</strong> (ou cliquez sur le raccourci <em>Débriefer</em> depuis l’accueil).</p>
-
-          <ol class="guide-steps">
-            <li>
-              <div>
-                <strong>Choisir le format adapté</strong>
-                Sélectionnez <strong>Débrief RDV complet</strong> pour un compte rendu détaillé ou <strong>Sortie de visite 30 s</strong> pour une prise de notes rapide entre deux rendez-vous.
-              </div>
-            </li>
-            <li>
-              <div>
-                <strong>Dicter ou saisir vos notes</strong>
-                Rédigez librement ou utilisez la dictée micro. Sélectionnez une fiche existante dans le menu déroulant, ou laissez <em>Nouveau client ou détection automatique</em>.
-              </div>
-            </li>
-            <li>
-              <div>
-                <strong>Traiter le débrief et relire les 3 suites générées</strong>
-                Cliquez sur <strong>Traiter mon débrief</strong>. PASS1 prépare trois éléments reliés : la mise à jour de la <strong>fiche vendeur</strong>, un <strong>brouillon de relance daté</strong> à relire et un <strong>exercice Mon coach</strong> ciblé si une objection a été relevée.
-              </div>
-            </li>
-          </ol>
-
-          <div class="guide-callout guide-callout--warn">
-            <strong>Règles importantes en mode hors connexion</strong>
-            <p>Si le réseau coupe, un bandeau « Hors connexion » apparaît. Vos notes écrites restent sauvegardées dans l’onglet ouvert même après un rechargement de la page, et <strong>aucun envoi automatique</strong> n’est déclenché au retour du signal. <strong>Gardez l’onglet ouvert</strong> jusqu’à votre reconnexion et votre validation manuelle : fermer l’onglet ou vous déconnecter efface le brouillon local (l’audio brut n’est pas stocké hors ligne).</p>
+          <div class="guide-callout">
+            <strong>Réseau qui coupe pendant la saisie</strong>
+            <p>Votre texte reste dans la page, même si vous la rechargez. Une fois le réseau revenu, cliquez sur <strong>Traiter mon débrief</strong>. Rien n’est envoyé automatiquement.</p>
           </div>
 
           <figure class="guide-shot guide-shot--pair">
-            <img src="captures/pass1-hors-ligne-lg.jpg" width="375" height="812" loading="lazy" decoding="async" alt="Écran mobile PASS1 Débrief de rendez-vous hors connexion avec brouillon conservé dans l’onglet">
-            <img src="captures/pass1-brouillon-lg.jpg" width="375" height="812" loading="lazy" decoding="async" alt="Fenêtre mobile de brouillon de relance vendeur modifiable avec bouton Copier le texte">
+            <img src="captures/pass1-clair-lg.jpg?v=2" width="375" height="812" loading="lazy" decoding="async" alt="Écran Débrief sur téléphone avec le bouton Dicter mes notes">
+            <img src="captures/pass1-brouillon-lg.jpg?v=2" width="375" height="812" loading="lazy" decoding="async" alt="E-mail de suivi en brouillon après un débrief, avec le bouton Copier">
           </figure>
         </section>
 
-        <!-- 5. RELANCES, PROSPECTION & LIVRABLES -->
+        <!-- 5. CLIENTS, DOSSIER, ANNONCE -->
         <section class="guide-sec" id="relances">
-          <span class="guide-sec__kicker">05 · VENTE &amp; DOCUMENTS</span>
-          <h2>Relancer, prospecter et produire vos livrables</h2>
+          <span class="guide-sec__kicker">05 · SUIVRE ET CONVAINCRE</span>
+          <h2>Clients, dossier vendeur et annonce</h2>
 
-          <h3>Mes relances &amp; fiches clients (<em>Mes affaires → Clients &amp; relances</em>)</h3>
-          <p>Les retards s’affichent en tête de la journée en cours, calés sur le fuseau <strong>Europe/Paris</strong>. Sélectionnez une date pour planifier, reporter ou marquer une relance comme réalisée. Cliquer sur <strong>Préparer la relance</strong> ouvre toujours un brouillon modifiable avec le bouton <strong>Copier le texte</strong> : vous choisissez librement votre canal (SMS, e-mail, téléphone) et aucun message ne part seul.</p>
+          <h3>Clients</h3>
+          <p>Chaque fiche montre l’étape du vendeur (estimation faite, mandat simple, exclusif, vendu, perdu), ses coordonnées, le bien et l’historique. Depuis la fiche : <em>Préparer le dossier vendeur</em>, <em>Rédiger l’annonce</em> ou <em>M’entraîner sur ce dossier</em>. Vous pouvez importer votre fichier (CSV) et l’exporter à tout moment.</p>
 
-          <h3>Prospection DPE · DVF (<em>Prospection</em>)</h3>
-          <ul class="guide-list">
-            <li><strong>Opportunités :</strong> entrez une commune ou un code postal pour lancer le radar d’opportunités locales (signaux DPE, prix médian au m² et radiographie d’adresse).</li>
-            <li><strong>Prix de mon secteur :</strong> consultez les ventes réelles issues des données DVF pour étayer vos estimations et vos rendez-vous vendeurs.</li>
-          </ul>
+          <h3>Dossier vendeur</h3>
+          <p>Indiquez l’adresse et les caractéristiques du bien : PASS1 prépare un dossier PDF à vos couleurs avec les ventes réelles du quartier (données publiques DVF), une fourchette d’estimation et vos arguments. Un dossier inutile se supprime avec l’icône corbeille.</p>
 
-          <h3>Documents, annonces et 5 calculateurs (<em>Documents</em>)</h3>
-          <ul class="guide-list">
-            <li><strong>Dossier vendeur &amp; Présentations :</strong> générez un dossier vendeur PDF ou des plaquettes/slides professionnelles reliées à une fiche client.</li>
-            <li><strong>Annonce :</strong> collez ou rédigez votre annonce ; PASS1 signale les mentions obligatoires à vérifier avant diffusion (DPE, année de référence énergie, Géorisques, copropriété).</li>
-            <li><strong>Calculs &amp; messages :</strong> accédez à 5 calculateurs immédiats (<em>frais de notaire</em>, <em>prêt immobilier</em>, <em>net vendeur</em>, <em>rendement locatif</em>, <em>rétroplanning</em>) et au studio de messages rapides copiables.</li>
-            <li><strong>Lecture documentaire isolée :</strong> importez vos fichiers <strong>PDF, DOCX, PPTX, XLSX ou Markdown</strong> ; ils sont convertis en texte dans un bac à sable isolé (<code>markitdown</code>) avant analyse par le copilote.</li>
-          </ul>
+          <h3>Annonce</h3>
+          <p>PASS1 rédige l’annonce et signale ce qui manque parmi les mentions obligatoires (DPE, montant estimé des dépenses d’énergie, honoraires, copropriété, risques). Relisez toujours avant publication.</p>
+
+          <figure class="guide-shot guide-shot--pair">
+            <img src="captures/pass1-hors-ligne-lg.jpg?v=2" width="375" height="812" loading="lazy" decoding="async" alt="Fiche client sur téléphone avec l’étape du vendeur et les boutons Préparer le dossier vendeur et Rédiger l’annonce">
+            <img src="captures/pass1-sombre-lg.jpg?v=2" width="375" height="812" loading="lazy" decoding="async" alt="Écran Aujourd’hui sur téléphone en mode sombre">
+          </figure>
         </section>
 
-        <!-- 6. MON COACH -->
+        <!-- 6. FORMATION -->
         <section class="guide-sec" id="coach">
-          <span class="guide-sec__kicker">06 · ENTRAÎNEMENT</span>
-          <h2>S’entraîner avec Mon coach</h2>
-          <p>Ouvrez <strong>Mon coach → Entraînement oral</strong> (ou cliquez sur <em>M’entraîner</em> depuis une suggestion du briefing).</p>
-
-          <ol class="guide-steps">
-            <li>
-              <div>
-                <strong>Choisir un scénario commercial</strong>
-                Lancez une mise en situation (ex. <em>Obtenir l’exclusivité</em>, défendre les honoraires, traiter une objection prix) au niveau adapté à votre profil.
-              </div>
-            </li>
-            <li>
-              <div>
-                <strong>Répondre par écrit puis demander l’évaluation</strong>
-                Échangez avec le client simulé, puis cliquez sur <strong>Terminer et voir ma note</strong> une fois le tour terminé.
-              </div>
-            </li>
-            <li>
-              <div>
-                <strong>Exploiter le débrief et passer à l’action</strong>
-                Consultez votre score détaillé sur <strong>4 critères</strong> (<em>Écoute et reformulation</em>, <em>Rareté et cohérence du prix</em>, <em>Engagements et sortie rassurante</em>, <em>Demande d’engagement</em>), les rubriques <em>Ce qui a marché</em> / <em>À travailler</em>, puis enchaînez si besoin sur <strong>Préparer la relance</strong> ou <strong>Mettre à jour la fiche</strong>.
-              </div>
-            </li>
-          </ol>
-
-          <p>Complétez avec <strong>Modules et révisions</strong> (répétition espacée Rust FSRS qui planifie automatiquement vos rappels théoriques) et <strong>Argumentaires d’équipe</strong> (trames validées partagées au sein de l’agence).</p>
-
-          <div class="guide-callout guide-callout--warn">
-            <strong>Limites actuelles en bêta privée (Vague 6)</strong>
-            <p>Les simulations sont <strong>écrites</strong> en Phase 1 (la simulation vocale temps réel via <code>pipecat</code> est prévue en Phase 2). Les scores d’exercices et quiz <strong>ne créditent aucune heure réglementaire ALUR</strong> tant que le parcours n’est pas formellement validé par l’organisme de formation.</p>
+          <span class="guide-sec__kicker">06 · S’ENTRAÎNER</span>
+          <h2>Formation</h2>
+          <p>Ouvrez <strong>Formation → Entraînement oral</strong> et choisissez une situation : défendre vos honoraires, obtenir l’exclusivité, recadrer un prix surestimé, négocier une offre basse, décrocher un rendez-vous… Choisissez la difficulté (facile, normal, coriace), répondez à l’écrit ou à voix haute, puis recevez une note et des pistes concrètes.</p>
+          <p><strong>Le coach de la semaine</strong> repère l’objection qui revient dans vos débriefs et vous propose l’exercice correspondant. <strong>Modules et révisions</strong> vous fait réviser l’essentiel à intervalles réguliers, et <strong>Argumentaires d’équipe</strong> rassemble les réponses partagées dans votre agence.</p>
+          <div class="guide-callout">
+            <strong>À savoir</strong>
+            <p>Les entraînements ne valent pas formation continue au sens de la loi ALUR.</p>
           </div>
 
           <figure class="guide-shot">
-            <img src="captures/pass1-coach-lg.jpg" width="960" height="666" loading="lazy" decoding="async" alt="Écran Mon coach dans PASS1 montrant l’évaluation sur quatre critères, les points forts et les axes à travailler">
+            <img src="captures/pass1-coach-lg.jpg?v=2" width="960" height="666" loading="lazy" decoding="async" alt="Écran Formation de PASS1 avec le coach de la semaine et les simulations de négociation">
           </figure>
         </section>
 
-        <!-- 7. MESSAGERIE & PILOTAGE -->
+        <!-- 7. MESSAGERIE & ÉQUIPE -->
         <section class="guide-sec" id="equipe">
-          <span class="guide-sec__kicker">07 · AGENCE &amp; DIRECTION</span>
-          <h2>Connecter la messagerie et piloter l’équipe</h2>
+          <span class="guide-sec__kicker">07 · RÉGLAGES</span>
+          <h2>Brancher sa boîte mail et gérer son équipe</h2>
 
-          <h3>Connecteurs e-mail (<em>Réglages → Messagerie</em>)</h3>
-          <p>Connectez facultativement <strong>Gmail / Google Workspace</strong> ou <strong>Microsoft 365 / Entra ID</strong>. PASS1 lit vos fils pour préparer des brouillons contextualisés. Les jetons OAuth sont chiffrés au repos par clé Fernet, et toute demande d’envoi via l’outil <code>mail_send</code> génère une approbation scellée en <strong>SHA-256</strong> dans <em>Aujourd’hui → À valider</em> : rien n’est expédié sans votre feu vert explicite.</p>
+          <h3>Boîte mail (<em>Réglages → Messagerie</em>)</h3>
+          <p>Choisissez <strong>Autre boîte mail</strong> et saisissez votre adresse et votre mot de passe de messagerie : cela fonctionne avec Orange, Free, OVH, SFR, un nom de domaine… et Gmail (avec un « mot de passe d’application » créé dans votre compte Google, PASS1 vous indique où). Les boutons Gmail et Outlook directs s’activent dès qu’ils sont disponibles sur votre espace. Une fois la boîte branchée, PASS1 prépare vos e-mails, vous les validez dans <em>Aujourd’hui → À valider</em>, et ils partent de votre adresse habituelle.</p>
+          <p>Sans boîte branchée, tout fonctionne aussi : le bouton <strong>Copier</strong> met le texte dans votre presse-papiers.</p>
 
-          <h3>Invitations et Bilan du pilote (<em>Réglages → Équipe</em>)</h3>
-          <ul class="guide-list">
-            <li><strong>Inviter des collaborateurs :</strong> la direction peut inviter direction, managers et conseillers ; un manager peut inviter un conseiller. Chaque invitation expire au bout de 72 h.</li>
-            <li><strong>Lire le Bilan du pilote :</strong> suivez sur <strong>7 ou 30 jours glissants</strong> l’activation, la rétention exacte à <strong>J7 et J30</strong> (jour civil heure de Paris), les débriefs, les relances réalisées, les mandats déclarés, les estimations converties et les retours anonymisés par écran.</li>
-            <li><strong>Vérifier Méthode et limites :</strong> cliquez sur ce volet dans le bilan pour consulter les définitions exactes des indicateurs (les cohortes trop récentes apparaissent « en attente » et les résultats commerciaux reposent sur les déclarations des conseillers).</li>
+          <h3>Équipe (<em>Réglages → Équipe</em>)</h3>
+          <ul>
+            <li><strong>Inviter un collaborateur</strong> : saisissez son e-mail et son rôle, puis envoyez-lui le lien d’invitation.</li>
+            <li><strong>Suivre l’équipe</strong> : les responsables voient l’activité de chacun (débriefs, relances, entraînements, mandats déclarés).</li>
           </ul>
 
           <figure class="guide-shot">
-            <img src="captures/pass1-pilote-lg.jpg" width="960" height="666" loading="lazy" decoding="async" alt="Écran Réglages Équipe de PASS1 affichant le Bilan du pilote avec activation, rétention J7 et J30 et indicateurs d’activité">
+            <img src="captures/pass1-pilote-lg.jpg?v=2" width="960" height="666" loading="lazy" decoding="async" alt="Résultat d’un débrief : fiche client, e-mail de suivi en brouillon, relances programmées et conseil de coaching">
           </figure>
         </section>
 
-        <!-- 8. RACCOURCIS, SÉCURITÉ & DÉPANNAGE -->
+        <!-- 8. REPÈRES PRATIQUES -->
         <section class="guide-sec" id="securite">
           <span class="guide-sec__kicker">08 · REPÈRES PRATIQUES</span>
-          <h2>Raccourcis, sécurité et dépannage rapide</h2>
+          <h2>Repères pratiques</h2>
 
           <div class="guide-table-wrap">
             <table class="guide-table">
               <thead>
-                <tr>
-                  <th>Action ou situation</th>
-                  <th>Comment faire / comportement attendu</th>
-                </tr>
+                <tr><th>Situation</th><th>Que faire</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><strong>Recherche globale</strong></td>
-                  <td><span class="guide-kbd">⌘ K</span> (Mac) ou <span class="guide-kbd">Ctrl K</span> (Windows) : client, ville, téléphone, e-mail ou page.</td>
-                </tr>
-                <tr>
-                  <td><strong>Parler au copilote</strong></td>
-                  <td>Cliquez sur <strong>Parler à PASS1</strong> (bas gauche sur ordinateur, bouton micro central sur mobile).</td>
-                </tr>
-                <tr>
-                  <td><strong>Quota quotidien copilote</strong></td>
-                  <td>Plafond par défaut de <strong>200 tours agent / jour</strong> et 12 appels d’outils par tour. Aucun outil hôte (système/fichiers locaux) n’est accessible.</td>
-                </tr>
-                <tr>
-                  <td><strong>Coupure réseau en visite</strong></td>
-                  <td>Restez sur l’onglet ouvert, saisissez vos notes puis cliquez sur <strong>Traiter mon débrief</strong> une fois le réseau revenu.</td>
-                </tr>
-                <tr>
-                  <td><strong>Un e-mail ne part pas</strong></td>
-                  <td>Vérifiez <em>Aujourd’hui → À valider</em> : tout envoi par le copilote exige une approbation humaine SHA-256 non expirée.</td>
-                </tr>
-                <tr>
-                  <td><strong>Protection &amp; RGPD</strong></td>
-                  <td>Ouvrez <em>Réglages → Confidentialité</em> pour gérer vos préférences ; les données sont cloisonnées par agence et conseiller sur PostgreSQL.</td>
-                </tr>
+                <tr><td><strong>Chercher</strong></td><td><span class="guide-kbd">⌘ K</span> ou <span class="guide-kbd">Ctrl K</span> : client, ville, téléphone, e-mail ou page.</td></tr>
+                <tr><td><strong>Parler à PASS1</strong></td><td>Bouton en bas à gauche sur ordinateur, micro central sur téléphone.</td></tr>
+                <tr><td><strong>Un e-mail ne part pas</strong></td><td>Regardez <em>Aujourd’hui → À valider</em> : il attend sans doute votre accord. Vérifiez aussi que votre boîte mail est branchée dans <em>Réglages → Messagerie</em>.</td></tr>
+                <tr><td><strong>Erreur dans un débrief</strong></td><td><em>Corriger le débrief</em>, modifiez le texte, puis <em>Retraiter le débrief corrigé</em>.</td></tr>
+                <tr><td><strong>Mode sombre</strong></td><td>Icône lune / soleil en haut à droite.</td></tr>
+                <tr><td><strong>Vos données</strong></td><td><em>Réglages → Confidentialité</em> : exporter toutes vos données ou supprimer votre compte.</td></tr>
               </tbody>
             </table>
           </div>
@@ -443,10 +360,10 @@ main.guide-page { padding: calc(var(--nav) + var(--s-7)) 0 var(--s-9); }
         <span>&copy; 2026 PASS FORMATION · PASS1</span>
         <div class="guide-footer__links">
           <a href="index.html">Présentation</a>
-          <a href="index.html#pilote">Demander un pilote</a>
+          <a href="https://pass1-app-production.up.railway.app/">Ouvrir PASS1</a>
+          <a href="mentions-legales.html">Mentions légales</a>
           <a href="privacy.html">Confidentialité</a>
           <a href="terms.html">Conditions</a>
-          <a href="https://github.com/craigbarns/PASS1" target="_blank" rel="noopener">GitHub PASS1</a>
         </div>
       </div>
     </footer>

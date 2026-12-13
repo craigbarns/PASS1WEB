@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PASS1 : copilote immobilier pour conseillers et réseaux</title>
-<meta name="description" content="PASS1 réunit débrief de visite, relances sourcées, lecture documentaire et entraînement commercial pour les conseillers immobiliers, en complément du CRM.">
+<title>PASS1 : le copilote des agents immobiliers</title>
+<meta name="description" content="Dictez votre débrief après le rendez-vous : PASS1 met à jour la fiche client, programme vos relances et prépare l’e-mail de suivi. Dossier vendeur, annonce et entraînement inclus.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PASS1">
-<meta property="og:title" content="PASS1 : copilote immobilier pour conseillers et réseaux">
-<meta property="og:description" content="Débrief hors connexion, relances sourcées et entraînement commercial pour les agences immobilières.">
-<meta property="og:image" content="share.jpg">
+<meta property="og:title" content="PASS1 : le copilote des agents immobiliers">
+<meta property="og:description" content="Un débrief dicté, et la fiche, les relances et l’e-mail de suivi sont prêts. Rien ne part sans vous.">
+<meta property="og:image" content="https://web-production-15dd9981.up.railway.app/share.jpg">
+<meta property="og:url" content="https://web-production-15dd9981.up.railway.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f6f7f4">
-<link rel="canonical" href="https://pass1.fr/">
+<link rel="canonical" href="https://web-production-15dd9981.up.railway.app/">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +53,6 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
 <link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
 <style>
   /* Brand compass SVG in nav and footer */
@@ -161,6 +161,22 @@
   #parcours .p1-tab-desk picture,
   #parcours .p1-tab-desk img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 
+  /* FAQ et formulaire : hauteur du contenu (pas d'écran fixe), sinon la FAQ déborde sur le formulaire */
+  main > section#faq, main > section#pilote { height: auto; min-height: 0; }
+  /* Grand écran : une section garde au moins un écran mais grandit si son contenu dépasse (écrans bas, 720 px) */
+  @media (min-width: 1280px) {
+    main > :is(section, .section):not(.hero, .section--hero, #faq, #pilote), footer.closing {
+      height: auto; min-height: calc(var(--h, 1) * 100svh);
+    }
+    :where(main > :is(section, .section):not(.hero, .section--hero), footer.closing) { display: flex; flex-direction: column; }
+    main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+  }
+  /* Honeypot anti-spam : hors écran, jamais vu ni atteint au clavier */
+  .p1-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  /* « Se connecter » : dans les actions sur grand écran, dans le menu sur mobile */
+  .nav__links .p1-nav-login { display: none; }
+  @media (max-width: 1023px) { .nav.is-open .nav__links .p1-nav-login { display: grid; } }
+  .p1-pilot-ui__foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   /* Statement moment (letters-assemble): clip vertical scatter inside its section */
   #statement { overflow: clip; }
   #statement .mo-la__sub { margin-top: var(--s-5); color: var(--ink); }
@@ -314,7 +330,7 @@
      deal: palette PASS1 brand (#f6f7f4 / #e8ede9 / #13261f / #0f5d4e via start.mjs brand), type chivo,
            hero centred, nav nav-cards, close close-type, footer footer-columns, rhythm space (+ dark band for moment),
            buttons pill, mark client SVG (PASS1 compass), lit-ground sage, effect silk-folds, card-ground fluted-glass
-     moments: letters-assemble (#statement), line-carries-colour (#architecture) -->
+     moments: line-carries-colour (#architecture) -->
 
 <header class="nav">
   <div class="wrap nav__bar">
@@ -324,70 +340,15 @@
       PASS1
     </a>
     <nav class="nav__links" aria-label="Navigation principale">
-      <div class="nav__item">
-        <a class="nav__link" href="#workspace">Produit <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <a class="menu-card span-4" href="#workspace">
-              <div class="panel">
-                <div class="stage stage--fade-br"><div class="at-corner" style="--ax:20px;--ay:20px" data-ui-still>
-                  <div class="ui ui-panel ui-search" data-ui="search">
-                    <div class="ui-search__field">
-                      <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
-                      <span class="ui-search__q"><span data-search-q>claire nantes</span></span>
-                      <kbd class="ui-search__kbd">⌘K</kbd>
-                    </div>
-                    <ul class="ui-search__list" data-search-list>
-                      <li class="ui-search__row is-sel"><span class="ui-search__t"><b>Claire</b> Deschamps</span><span class="ui-search__m">Procé</span></li>
-                      <li class="ui-search__row"><span class="ui-search__t">Relance 09:30</span><span class="ui-search__m">Agenda</span></li>
-                    </ul>
-                  </div>
-                </div></div>
-              </div>
-              <span class="t-card">Poste de travail</span>
-              <span class="t-small muted">Trois priorités sourcées et vos relances datées.</span>
-            </a>
-            <a class="menu-card span-4" href="#univers">
-              <div class="panel">
-                <div class="stage stage--fade-br"><div class="at-corner" style="--ax:20px;--ay:20px" data-ui-still>
-                  <div class="ui ui-panel ui-checks" data-ui="checklist">
-                    <div class="ui-checks__head"><div class="ui-title">7 univers PASS1</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>21 vues</div></div>
-                    <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
-                    <ul class="ui-checks__list">
-                      <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Prospection DPE · DVF</span></li>
-                      <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Dossiers PDF et 5 calculs</span></li>
-                      <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Coach oral et bilan pilote</span></li>
-                    </ul>
-                  </div>
-                </div></div>
-              </div>
-              <span class="t-card">7 univers et 21 vues</span>
-              <span class="t-small muted">Prospection DPE-DVF, dossiers, calculs et coach.</span>
-            </a>
-            <a class="menu-card span-4" href="#parcours">
-              <div class="panel">
-                <div class="stage stage--fade-br"><div class="at-corner" style="--ax:20px;--ay:20px" data-ui-still>
-                  <div class="ui ui-panel ui-toggles" data-ui="toggles">
-                    <div class="ui-head"><div class="ui-title">Validations HITL</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>2 sur 3 actifs</div></div>
-                    <ul class="ui-toggles__list">
-                      <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Validation SHA-256 mail</span><span class="ui-tg__sub">Relecture obligatoire</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
-                      <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Invitations 72 h</span><span class="ui-tg__sub">Par agence uniquement</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
-                    </ul>
-                  </div>
-                </div></div>
-              </div>
-              <span class="t-card">4 écrans réels</span>
-              <span class="t-small muted">Débrief hors ligne, brouillon, coach et pilote.</span>
-            </a>
-          </div>
-        </div>
-      </div>
       <div class="nav__item"><a class="nav__link" href="#features">Fonctions</a></div>
-      <div class="nav__item"><a class="nav__link" href="#architecture">Architecture</a></div>
-      <div class="nav__item"><a class="nav__link" href="#pilote">Pilote</a></div>
+      <div class="nav__item"><a class="nav__link" href="#parcours">Écrans</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pilote">Pour les agences</a></div>
+      <div class="nav__item p1-nav-login"><a class="nav__link" href="https://pass1-app-production.up.railway.app/?connexion">Se connecter</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="#pilote">Demander un pilote</a>
+      <a class="nav__link p1-login" href="https://pass1-app-production.up.railway.app/?connexion">Se connecter</a>
+      <a class="btn btn--primary" href="https://pass1-app-production.up.railway.app/">Essayer PASS1</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Ouvrir le menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -396,39 +357,39 @@
 </header>
 
 <main id="top">
-  <!-- 1. HERO (dealt: centred) -->
+  <!-- 1. HERO -->
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap">
       <div class="hero-text">
         <div class="hero__c">
-          <a class="pill" href="#pilote"><span>Vague 6</span><span class="muted">PWA &amp; Web · 7 univers</span></a>
-          <h1 id="hero-h">Copilote pour agents immobiliers</h1>
-          <p class="hero__lead">PASS1 réunit briefing audio, prospection DPE-DVF, débrief hors ligne, livrables vendeurs et coach commercial, en complément de votre CRM.</p>
+          <a class="pill" href="https://pass1-app-production.up.railway.app/"><span>Bêta ouverte</span><span class="muted">Ordinateur et téléphone</span></a>
+          <h1 id="hero-h">Le copilote des agents immobiliers</h1>
+          <p class="hero__lead">Dictez votre débrief en sortant du rendez-vous. PASS1 met à jour la fiche client, programme vos relances et prépare l’e-mail de suivi. Vous relisez, vous envoyez.</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="#pilote">Demander un pilote<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-            <a class="btn btn--secondary" href="#workspace">Voir l’interface</a>
+            <a class="btn btn--primary" href="https://pass1-app-production.up.railway.app/">Créer mon compte<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="#pilote">Équiper mon agence</a>
           </div>
         </div>
-        <div class="hero__window" data-fx="silk-folds" data-fx-seed="17" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#13261f","accent":"#6c8e63"}' data-fx-params='{"tone":1,"folds":0.55,"sheen":0.55,"speed":0.03,"calm":0.55,"calmX":0.5,"calmY":0.85}' data-ui-pause-host role="img" aria-label="Fenêtre PASS1 préparant un brouillon de relance vendeur avec deux sources vérifiées">
+        <div class="hero__window" data-fx="silk-folds" data-fx-seed="17" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#13261f","accent":"#6c8e63"}' data-fx-params='{"tone":1,"folds":0.55,"sheen":0.55,"speed":0.03,"calm":0.55,"calmX":0.5,"calmY":0.85}' data-ui-pause-host role="img" aria-label="Exemple : un agent dicte son débrief, PASS1 met à jour la fiche, programme trois relances et prépare l’e-mail de suivi à relire">
           <div class="ui ly-piece p1-win" aria-hidden="true">
             <div class="p1-win__bar">
               <span class="p1-win__dots"><i></i><i></i><i></i></span>
-              <span><b>PASS1</b> · Aujourd’hui</span>
+              <span><b>PASS1</b> · Débrief</span>
               <span class="p1-win__sp"></span>
-              <span>Nantes · 3 priorités</span>
+              <span>Nantes · 3 relances</span>
             </div>
             <div class="p1-win__body">
               <div class="p1-inbox">
-                <div class="p1-inbox__q"><span>Chercher</span><span>⌘ K</span></div>
+                <div class="p1-inbox__q"><span>Chercher un client</span><span>⌘ K</span></div>
                 <div class="p1-inbox__item is-on"><i style="background:#86efc4">CD</i><b>Claire Deschamps</b><time>09:30</time><span>Estimation T4 · Procé</span></div>
-                <div class="p1-inbox__item"><i style="background:#d9e2cf">JM</i><b>Julien Marchand</b><time>18 j</time><span>Mandat simple actif</span></div>
-                <div class="p1-inbox__item"><i style="background:#f1d7a6">MC</i><b>Mon coach</b><time>Libre</time><span>Exclusivité vendeur</span></div>
+                <div class="p1-inbox__item"><i style="background:#d9e2cf">JM</i><b>Julien Marchand</b><time>Jeu.</time><span>Rappel mandat</span></div>
+                <div class="p1-inbox__item"><i style="background:#f1d7a6">SL</i><b>Sophie Leroy</b><time>Ven.</time><span>Acquéreur · 4 pièces</span></div>
               </div>
               <div class="p1-convo" data-ly-steps="900">
-                <div class="p1-msg p1-msg--me">Prépare la relance après l’estimation de Claire Deschamps, quartier Procé.</div>
-                <div class="p1-tool" data-step>Lecture de la fiche vendeur et des ventes DVF du secteur</div>
-                <div class="p1-msg p1-msg--bot" data-step>Brouillon prêt avec trois ventes comparables rue des Dervallières et une proposition de calendrier. Aucun envoi sans votre accord.<small>Brouillon · 2 sources</small></div>
-                <div class="p1-acts" data-step><span>Copier le texte</span><span>Ouvrir la fiche</span></div>
+                <div class="p1-msg p1-msg--me">« Je sors de chez Claire Deschamps, T4 de 86 m² à Procé. Elle hésite sur l’exclusivité, je la rappelle jeudi. »</div>
+                <div class="p1-tool" data-step>Fiche mise à jour · 3 relances dans l’agenda</div>
+                <div class="p1-msg p1-msg--bot" data-step>E-mail de suivi prêt, avec les ventes récentes du quartier. Rien ne part sans votre accord.<small>Brouillon à relire</small></div>
+                <div class="p1-acts" data-step><span>Relire l’e-mail</span><span>Ouvrir la fiche</span></div>
               </div>
             </div>
           </div>
@@ -437,205 +398,111 @@
     </div>
   </section>
 
-  <!-- 2. WORKSPACE (#workspace — real PASS1 desktop capture) -->
+  <!-- 2. JOURNÉE (#workspace — capture réelle) -->
   <section class="section" id="workspace" aria-labelledby="workspace-h">
     <div class="wrap">
       <div class="grid">
         <div class="span-5">
-          <h2 id="workspace-h">Le poste de travail PASS1. <span class="muted">Priorités et briefing.</span></h2>
+          <h2 id="workspace-h">Votre journée sur un seul écran. <span class="muted">Vous savez par où commencer.</span></h2>
         </div>
         <div class="span-6 start-7 stack-4">
-          <p class="t-lead">Chaque matin, PASS1 ouvre sur votre briefing audio, trois priorités sourcées, vos relances datées et le bouton Parler à PASS1, en mode clair, sombre ou PWA.</p>
-          <p><a class="link" href="#univers">Explorer les 7 univers</a></p>
+          <p class="t-lead">Le client à rappeler, l’estimation à envoyer, les relances de la semaine : tout est là dès le matin. Écoutez votre briefing en voiture ou posez une question au copilote.</p>
         </div>
       </div>
 
       <div class="p1-shot-win fill">
         <picture>
-          <source media="(max-width: 639px)" srcset="captures/pass1-accueil-sm.jpg">
-          <img src="captures/pass1-accueil-lg.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Capture réelle de l’écran Aujourd’hui de PASS1 avec les 7 univers à gauche, le briefing audio de Camille à Nantes et les actions prioritaires du matin">
+          <source media="(max-width: 639px)" srcset="captures/pass1-accueil-sm.jpg?v=2">
+          <img src="captures/pass1-accueil-lg.jpg?v=2" width="1280" height="800" loading="lazy" decoding="async" alt="Écran Aujourd’hui de PASS1 : briefing du jour, client à rappeler en priorité, raccourcis Débriefer, Mes affaires, M’entraîner et Dossier vendeur, et agenda des relances">
         </picture>
       </div>
     </div>
   </section>
 
-  <!-- 3. 7 UNIVERS & 21 VUES (#univers — full product map + real light/dark mobile PWA captures) -->
+  <!-- 3. MENU (#univers — 6 entrées + captures mobiles) -->
   <section class="section g2m" id="univers" aria-labelledby="univers-h">
     <div class="wrap grid">
       <div class="span-6">
-        <h2 id="univers-h">7 univers PASS1 et 21 vues</h2>
+        <h2 id="univers-h">Six rubriques, pas une de plus</h2>
         <ul class="rows p1-u-rows">
           <li>
             <span class="rows__name">Aujourd’hui</span>
-            <span class="rows__value">Ma journée · À valider · Veilles</span>
-            <p>Briefing audio, trois priorités sourcées et accords HITL.</p>
+            <span class="rows__value">Priorités · Agenda</span>
+            <p>Ce qui compte aujourd’hui, vos relances et votre briefing audio.</p>
           </li>
           <li>
-            <span class="rows__name">Mon copilote</span>
-            <span class="rows__value">Chat · Assistants</span>
-            <p>Conversation écrite ou dictée, juriste et rédacteur spécialisés.</p>
+            <span class="rows__name">Débrief</span>
+            <span class="rows__value">Dicté ou écrit</span>
+            <p>Deux minutes après le rendez-vous : fiche, relances et e-mail sont prêts.</p>
           </li>
           <li>
-            <span class="rows__name">Prospection</span>
-            <span class="rows__value">DPE · DVF · Secteur</span>
-            <p>Radar d’opportunités locales et ventes réelles DVF du secteur.</p>
+            <span class="rows__name">Clients</span>
+            <span class="rows__value">Vendeurs · Acquéreurs</span>
+            <p>Votre fichier, l’historique de chaque échange et les relances à faire.</p>
           </li>
           <li>
-            <span class="rows__name">Mes affaires</span>
-            <span class="rows__value">Clients · Débrief · Suivi</span>
-            <p>Relances datées, sortie de visite 30 s et suivi mandat → acte.</p>
+            <span class="rows__name">Dossier &amp; estimation</span>
+            <span class="rows__value">PDF · Annonce</span>
+            <p>Dossier vendeur avec les ventes réelles du quartier et annonce prête à publier.</p>
           </li>
           <li>
-            <span class="rows__name">Documents</span>
-            <span class="rows__value">PDF · Annonce · Calculs</span>
-            <p>Dossier vendeur, plaquettes, notaire, prêt, rendement et SMS.</p>
+            <span class="rows__name">Copilote</span>
+            <span class="rows__value">Écrire ou parler</span>
+            <p>Une question, un courrier, un calcul de frais de notaire : demandez.</p>
           </li>
           <li>
-            <span class="rows__name">Mon coach</span>
-            <span class="rows__value">Simulations · FSRS · Équipe</span>
-            <p>Jeux de rôle notés sur 4 axes et argumentaires partagés.</p>
-          </li>
-          <li>
-            <span class="rows__name">Réglages</span>
-            <span class="rows__value">Profil · Pilote · Mail · RGPD</span>
-            <p>Mémoire bi-temporelle, bilan J7/J30, Gmail et Microsoft Entra ID.</p>
+            <span class="rows__name">Formation</span>
+            <span class="rows__value">Jeux de rôle</span>
+            <p>Entraînez-vous face à un vendeur fictif sur les honoraires ou l’exclusivité.</p>
           </li>
         </ul>
+        <p class="mt-4"><a class="link" href="https://pass1-app-production.up.railway.app/">Ouvrir PASS1 sur mon téléphone</a></p>
       </div>
       <div class="span-6 start-7">
         <div class="p1-phone-wrap">
           <div class="p1-phone-bezel">
-            <img src="captures/pass1-sombre-lg.jpg" width="375" height="812" loading="lazy" decoding="async" alt="Capture réelle de l’application mobile PWA PASS1 en mode sombre montrant le briefing audio et la barre terrain">
+            <img src="captures/pass1-sombre-lg.jpg?v=2" width="375" height="812" loading="lazy" decoding="async" alt="PASS1 sur téléphone en mode sombre : écran Aujourd’hui avec le briefing et le client à rappeler">
           </div>
           <div class="p1-phone-bezel p1-phone-bezel--alt">
-            <img src="captures/pass1-clair-lg.jpg" width="375" height="812" loading="lazy" decoding="async" alt="Capture réelle de l’application mobile PWA PASS1 en mode clair montrant les actions prioritaires et la barre terrain">
+            <img src="captures/pass1-clair-lg.jpg?v=2" width="375" height="812" loading="lazy" decoding="async" alt="PASS1 sur téléphone en mode clair : écran Débrief avec le bouton Dicter mes notes">
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. SPLIT-TEXT-LEFT (#terrain) -->
-  <section class="section" id="terrain" aria-labelledby="terrain-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5 stack-5">
-          <h2 id="terrain-h">Documents immobiliers et débrief hors ligne</h2>
-          <p class="t-lead">PASS1 convertit vos mandats, diagnostics et tableaux dans un bac à sable isolé. Sur le terrain, vos notes restent dans l’onglet même sans réseau.</p>
-          <ul class="p1-plain-list">
-            <li>PDF, DOCX, PPTX, XLSX et Markdown convertis via markitdown.</li>
-            <li>98 ressources préchargées, aucune réponse API en cache.</li>
-            <li>Validation manuelle au retour du réseau, heure de Paris.</li>
-          </ul>
-          <p><a class="link" href="#architecture">Voir l’architecture PASS1</a></p>
-        </div>
-        <div class="frame frame--split frame--lit span-6 start-7" role="img" aria-label="Six fichiers immobiliers convertis en texte dans le bac à sable PASS1">
-          <div class="stage stage--fade-br">
-            <div class="at-corner wide" style="--ax:36px;--ay:44px;--w:620px" data-ui-loop>
-              <div class="ui ui-files" data-ui="files" data-reading="Conversion de {n} sur {total}">
-                <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>6 documents convertis</span></div>
-                <ul class="ui-files__grid">
-                  <li class="ui-file is-done">
-                    <span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
-                    <span class="ui-file__name">Mandat.pdf</span>
-                    <span class="ui-file__kind">PDF · Sandbox</span>
-                    <span class="ui-file__bar"><i></i></span>
-                    <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </li>
-                  <li class="ui-file is-done">
-                    <span class="ui-file__icon"><img data-icon="docx" src="assets/icons/docx.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
-                    <span class="ui-file__name">Visite.docx</span>
-                    <span class="ui-file__kind">Word · Texte</span>
-                    <span class="ui-file__bar"><i></i></span>
-                    <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </li>
-                  <li class="ui-file is-done">
-                    <span class="ui-file__icon"><img data-icon="xlsx" src="assets/icons/xlsx.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
-                    <span class="ui-file__name">DVF-Nantes.xlsx</span>
-                    <span class="ui-file__kind">Excel · Tableau</span>
-                    <span class="ui-file__bar"><i></i></span>
-                    <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </li>
-                  <li class="ui-file is-done">
-                    <span class="ui-file__icon"><img data-icon="pptx" src="assets/icons/pptx.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
-                    <span class="ui-file__name">Plaquette.pptx</span>
-                    <span class="ui-file__kind">PowerPoint</span>
-                    <span class="ui-file__bar"><i></i></span>
-                    <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </li>
-                  <li class="ui-file is-done">
-                    <span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
-                    <span class="ui-file__name">DPE-Proce.pdf</span>
-                    <span class="ui-file__kind">PDF · DPE</span>
-                    <span class="ui-file__bar"><i></i></span>
-                    <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </li>
-                  <li class="ui-file is-done">
-                    <span class="ui-file__icon"><img data-icon="md" src="assets/icons/md.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
-                    <span class="ui-file__name">Arguments.md</span>
-                    <span class="ui-file__kind">Markdown</span>
-                    <span class="ui-file__bar"><i></i></span>
-                    <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. STATEMENT MOMENT 1 (dealt: letters-assemble) -->
-  <section class="section" id="statement" data-moment="letters-assemble" data-moment-opts='{"spread": 0.9}' aria-labelledby="statement-h">
-    <div class="wrap">
-      <h2 id="statement-h" class="mo-la__type">PASS1 complète votre CRM</h2>
-      <p class="mo-la__sub">Conçu pour fonctionner aux côtés des logiciels du réseau : vos conseillers préparent leurs débriefs, leurs relances et leurs objections, avec validation humaine avant tout envoi.</p>
-      <div class="p1-stmt-facts">
-        <span><b>7</b> univers métier</span>
-        <span><b>21</b> vues spécialisées</span>
-        <span><b>5</b> calculateurs immobiliers</span>
-        <span><b>139</b> tests automatisés</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. FEATURES-2X2 (.g2, 2 screens, fluted-glass card grounds) -->
+  <!-- 4. FONCTIONS (.g2) -->
   <section class="section g2" id="features" aria-labelledby="features-h">
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="features-h">4 fonctions PASS1 pour la transaction immobilière</h2>
+          <h2 id="features-h">Moins de saisie, plus de rendez-vous</h2>
         </div>
         <div class="grid">
           <article class="card card--row card--open m-nolift span-6">
-            <h3>Chercher une fiche PASS1 avec ⌘ K</h3>
-            <p>Retrouvez un vendeur par nom, ville, téléphone ou e-mail depuis n’importe quelle vue.</p>
-            <div class="panel" data-fx="fluted-glass" data-fx-seed="21" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#13261f","accent":"#6c8e63"}' data-fx-params='{"speed":0,"ribWidth":32,"distortion":0.42,"calm":0.55,"calmY":0.85}'>
-              <div class="stage stage--fade-b">
-                <div class="at-rise fit" style="--fit-max:390px;--ax:max(24px, 50% - 195px);--ay:64px;--ay-sm:16px" data-ui-loop>
-                  <div class="ui ui-panel ui-search" data-ui="search">
-                    <div class="ui-search__field">
-                      <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
-                      <span class="ui-search__q"><span data-search-q>deschamps</span><i class="ui-search__caret"></i></span>
-                      <kbd class="ui-search__kbd">⌘K</kbd>
-                    </div>
-                    <div class="ui-search__group">Clients et dossiers</div>
-                    <ul class="ui-search__list" data-search-list>
-                      <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg></span><span class="ui-search__t">Claire <b>Deschamps</b></span><span class="ui-search__m">Procé</span></li>
-                      <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Dossier vendeur</span><span class="ui-search__m">PDF</span></li>
-                      <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-search__t">Relance 09:30</span><span class="ui-search__m">Agenda</span></li>
-                    </ul>
-                    <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span></div>
-                  </div>
-                </div>
-              </div>
+            <h3>Un débrief, trois tâches faites</h3>
+            <p>Vous parlez deux minutes, PASS1 remplit la fiche, cale les relances et rédige l’e-mail. Un nom ou un prix mal compris ? Corrigez le texte, tout est refait.</p>
+            <div class="panel">
+              <div class="dg" data-diagram data-dg-still><script type="application/json">{
+                "layout": "tree",
+                "ground": "none",
+                "alt": "Un débrief dicté produit la mise à jour de la fiche client, des relances datées dans l’agenda et un e-mail de suivi à relire.",
+                "root": {
+                  "label": "Débrief dicté",
+                  "icon": "ui:mic",
+                  "children": [
+                    { "label": "Fiche client", "icon": "ui:file-text", "children": [{ "label": "Mise à jour", "done": true }] },
+                    { "label": "Relances", "icon": "ui:calendar", "children": [{ "label": "Dans l’agenda", "done": true }] },
+                    { "label": "E-mail de suivi", "icon": "ui:mail", "children": [{ "label": "Prêt à relire", "done": true }] }
+                  ]
+                }
+              }</script></div>
             </div>
           </article>
 
           <article class="card card--row card--open m-nolift span-6">
-            <h3>Annonce et livrables PASS1</h3>
-            <p>Mentions vérifiées, dossier vendeur PDF, plaquettes et 5 calculateurs (notaire, prêt, rendement).</p>
+            <h3>Dossier vendeur et annonce</h3>
+            <p>Un dossier PDF à vos couleurs avec les ventes réelles autour du bien. Une annonce rédigée, mentions obligatoires vérifiées.</p>
             <div class="panel" data-fx="fluted-glass" data-fx-seed="34" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}' data-fx-params='{"speed":0,"ribWidth":32,"distortion":0.42,"calm":0.55,"calmY":0.85}'>
               <div class="stage stage--fade-br">
                 <div class="at-corner to-edge" style="--ax:24px;--ay:28px" data-ui-still>
@@ -644,11 +511,11 @@
                       <div class="ui-doc__label">Annonce · Procé</div>
                       <div class="ui-doc__title">T4, 86 m², balcon</div>
                       <div class="ui-doc__text">Séjour 32 m². <mark class="ui-doc__mark is-on">DPE classe C</mark>.</div>
-                      <div class="ui-doc__text">389 000 € <mark class="ui-doc__mark" data-kind="Vérifier" data-msg="Ajouter la date de référence énergie." data-where="Contrôle Loi Climat">charge vendeur</mark>, 18 lots.</div>
+                      <div class="ui-doc__text">389 000 € <mark class="ui-doc__mark" data-kind="À vérifier" data-msg="Ajouter le montant estimé des dépenses d’énergie." data-where="Mentions obligatoires">honoraires inclus</mark>, copropriété de 18 lots.</div>
                     </article>
                     <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
                       <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>À relire</span></div>
-                      <div class="ui-doc__msg" data-doc-msg>Préciser l’année de référence énergie et Géorisques.</div>
+                      <div class="ui-doc__msg" data-doc-msg>Indiquer les risques naturels (Géorisques) et la date du DPE.</div>
                       <div class="ui-doc__where" data-doc-where>Mentions obligatoires</div>
                     </aside>
                   </div>
@@ -661,34 +528,34 @@
 
       <div class="grid">
         <article class="card card--row card--open m-nolift span-6">
-          <h3>Valider chaque envoi du copilote</h3>
-          <p>Les outils hôtes sont bloqués et tout envoi d’e-mail passe par une approbation SHA-256.</p>
+          <h3>Rien ne part sans vous</h3>
+          <p>PASS1 prépare, vous décidez. Aucun e-mail n’est envoyé sans votre accord, et vos données restent à votre agence.</p>
           <div class="panel" data-fx="fluted-glass" data-fx-seed="48" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-params='{"speed":0,"ribWidth":32,"distortion":0.42,"calm":0.55,"calmY":0.85}'>
             <div class="stage stage--fade-b">
               <div class="at-right to-edge" style="--ax:24px;--ay:24px" data-ui-still>
                 <div class="ui ui-panel ui-toggles" data-ui="toggles">
                   <div class="ui-head">
                     <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
-                    <div class="ui-title">Garde-fous d’agence</div>
+                    <div class="ui-title">Vos garde-fous</div>
                     <span class="ui-spacer"></span>
                     <div class="ui-meta" data-tg-count>3 sur 4 actifs</div>
                   </div>
                   <ul class="ui-toggles__list">
                     <li class="ui-tg">
-                      <span class="ui-tg__text"><span class="ui-tg__label">Validation SHA-256</span><span class="ui-tg__sub">Contenu scellé avant envoi</span></span>
-                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Validation SHA-256"><i></i></button>
+                      <span class="ui-tg__text"><span class="ui-tg__label">Relecture avant envoi</span><span class="ui-tg__sub">Chaque e-mail attend votre accord</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Relecture avant envoi"><i></i></button>
                     </li>
                     <li class="ui-tg">
-                      <span class="ui-tg__text"><span class="ui-tg__label">Invitation nominative</span><span class="ui-tg__sub">Jeton agence valable 72 h</span></span>
-                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Invitation nominative"><i></i></button>
-                    </li>
-                    <li class="ui-tg">
-                      <span class="ui-tg__text"><span class="ui-tg__label">Envoi automatique</span><span class="ui-tg__sub">Désactivé par défaut</span></span>
+                      <span class="ui-tg__text"><span class="ui-tg__label">Envoi automatique</span><span class="ui-tg__sub">Jamais, sauf si vous le décidez</span></span>
                       <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Envoi automatique"><i></i></button>
                     </li>
                     <li class="ui-tg">
-                      <span class="ui-tg__text"><span class="ui-tg__label">Quota agent 200 tours</span><span class="ui-tg__sub">Plafond journalier par compte</span></span>
-                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Quota agent 200 tours"><i></i></button>
+                      <span class="ui-tg__text"><span class="ui-tg__label">Fichier réservé à l’agence</span><span class="ui-tg__sub">Aucune autre agence n’y accède</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Fichier réservé à l’agence"><i></i></button>
+                    </li>
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">Export et suppression</span><span class="ui-tg__sub">Vos données, quand vous voulez</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Export et suppression"><i></i></button>
                     </li>
                   </ul>
                 </div>
@@ -698,59 +565,59 @@
         </article>
 
         <article class="card card--row card--open m-nolift span-6">
-          <h3>Débriefer une visite en 3 suites</h3>
-          <p>D’une prise de notes de sortie de visite, PASS1 prépare fiche, relance et exercice coach.</p>
-          <div class="panel">
-            <div class="dg" data-diagram data-dg-still><script type="application/json">{
-              "layout": "tree",
-              "ground": "none",
-              "alt": "Un débrief de visite se ramifie en compte rendu de fiche vendeur, brouillon de relance à relire et exercice coach ciblé.",
-              "root": {
-                "label": "Débrief visite",
-                "icon": "ui:mic",
-                "children": [
-                  { "label": "Fiche vendeur", "icon": "ui:file-text", "children": [{ "label": "Compte rendu lié", "done": true }] },
-                  { "label": "Relance datée", "icon": "ui:mail", "children": [{ "label": "Brouillon à relire", "done": true }] },
-                  { "label": "Mon coach", "icon": "ui:graduation-cap", "children": [{ "label": "Objection ciblée", "done": true }] }
-                ]
-              }
-            }</script></div>
+          <h3>Un client retrouvé en deux secondes</h3>
+          <p>Tapez un nom, une ville ou un numéro : la fiche s’ouvre, avec l’historique et la prochaine relance.</p>
+          <div class="panel" data-fx="fluted-glass" data-fx-seed="21" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#13261f","accent":"#6c8e63"}' data-fx-params='{"speed":0,"ribWidth":32,"distortion":0.42,"calm":0.55,"calmY":0.85}'>
+            <div class="stage stage--fade-b">
+              <div class="at-rise fit" style="--fit-max:390px;--ax:max(24px, 50% - 195px);--ay:64px;--ay-sm:16px" data-ui-loop>
+                <div class="ui ui-panel ui-search" data-ui="search">
+                  <div class="ui-search__field">
+                    <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                    <span class="ui-search__q"><span data-search-q>deschamps</span><i class="ui-search__caret"></i></span>
+                    <kbd class="ui-search__kbd">⌘K</kbd>
+                  </div>
+                  <div class="ui-search__group">Clients et dossiers</div>
+                  <ul class="ui-search__list" data-search-list>
+                    <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg></span><span class="ui-search__t">Claire <b>Deschamps</b></span><span class="ui-search__m">Procé</span></li>
+                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Dossier vendeur</span><span class="ui-search__m">PDF</span></li>
+                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-search__t">Relance jeudi 09:30</span><span class="ui-search__m">Agenda</span></li>
+                  </ul>
+                  <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span></div>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 7. TABS-TOUR (#parcours — 4 real PASS1 screenshots) -->
+  <!-- 5. ÉCRANS (#parcours — 4 captures réelles, données fictives) -->
   <section class="section" id="parcours" aria-labelledby="parcours-h">
     <div class="wrap">
       <div class="grid">
         <div class="span-5">
           <div class="section-head">
-            <h2 id="parcours-h">4 écrans PASS1 de la visite au pilotage</h2>
-            <p>Captures réelles de la Vague 6 : débrief hors ligne, brouillon de relance, coach et bilan pilote.</p>
+            <h2 id="parcours-h">Du rendez-vous à la relance</h2>
+            <p>Les vrais écrans de PASS1, avec des clients fictifs.</p>
           </div>
-          <div class="tabs" role="tablist" aria-label="Écrans réels PASS1">
-            <button class="tab" type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1 screen-1">Simuler</button>
-            <button class="tab" type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2 screen-2">Piloter</button>
-            <button class="tab" type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3 screen-3">Débriefer</button>
-            <button class="tab" type="button" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4 screen-4">Relancer</button>
+          <div class="tabs" role="tablist" aria-label="Écrans de PASS1">
+            <button class="tab" type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1 screen-1">Débriefer</button>
+            <button class="tab" type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2 screen-2">Relancer</button>
+            <button class="tab" type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3 screen-3">Suivre</button>
+            <button class="tab" type="button" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4 screen-4">S’entraîner</button>
           </div>
           <div class="p1-panel-copy" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
-            <p>Mon coach note vos jeux de rôle écrits sur quatre axes et planifie vos révisions via Rust FSRS.</p>
-            <p><a class="link" href="#faq">Consulter les règles ALUR</a></p>
+            <p>Le texte compris par PASS1, la fiche créée ou mise à jour, les relances programmées et un conseil pour le prochain rendez-vous.</p>
           </div>
           <div class="p1-panel-copy" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-            <p>Réglages Équipe suit l’activation, les cohortes J7 et J30, les débriefs, les mandats déclarés et Gmail / Entra ID.</p>
-            <p><a class="link" href="#pilote">Demander un pilote d’agence</a></p>
+            <p>L’e-mail de suivi est un brouillon : vous le modifiez, le copiez ou l’envoyez depuis votre boîte mail une fois relu.</p>
           </div>
           <div class="p1-panel-copy" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
-            <p>Choisissez Débrief RDV complet ou Sortie de visite 30 s ; hors ligne, le brouillon reste dans l’onglet ouvert.</p>
-            <p><a class="link" href="#terrain">Voir le fonctionnement hors ligne</a></p>
+            <p>Sur la fiche, l’étape du vendeur, ses coordonnées et un accès direct au dossier vendeur, à l’annonce et à un entraînement sur ce client.</p>
           </div>
           <div class="p1-panel-copy" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
-            <p>Chaque relance s’ouvre en brouillon modifiable et copiable, sans envoi ni rappel automatique.</p>
-            <p><a class="link" href="#workspace">Revenir à Ma journée</a></p>
+            <p>Défendre vos honoraires, obtenir l’exclusivité, recadrer un prix : le client fictif vous répond, à l’écrit ou à voix haute, puis vous recevez une note et des pistes.</p>
           </div>
         </div>
 
@@ -758,17 +625,17 @@
           <div class="p1-tab-stage" id="screen-1">
             <div class="p1-tab-desk">
               <picture>
-                <source media="(max-width: 639px)" srcset="captures/pass1-coach-sm.jpg">
-                <img src="captures/pass1-coach-lg.jpg" width="960" height="666" loading="lazy" decoding="async" alt="Capture réelle de Mon coach dans PASS1 affichant la note sur quatre critères, les points réussis et les axes à travailler">
+                <source media="(max-width: 639px)" srcset="captures/pass1-pilote-sm.jpg?v=2">
+                <img src="captures/pass1-pilote-lg.jpg?v=2" width="960" height="666" loading="lazy" decoding="async" alt="Résultat d’un débrief dans PASS1 : fiche de Madame Morel, e-mail de suivi en brouillon, trois relances programmées et conseil de coaching">
               </picture>
             </div>
           </div>
 
           <div class="p1-tab-stage" id="screen-2" hidden>
-            <div class="p1-tab-desk">
+            <div class="p1-tab-phone">
               <picture>
-                <source media="(max-width: 639px)" srcset="captures/pass1-pilote-sm.jpg">
-                <img src="captures/pass1-pilote-lg.jpg" width="960" height="666" loading="lazy" decoding="async" alt="Capture réelle du Bilan du pilote dans PASS1 Réglages Équipe avec activation, rétention J7 et J30 et indicateurs d’usage">
+                <source media="(max-width: 639px)" srcset="captures/pass1-brouillon-sm.jpg?v=2">
+                <img src="captures/pass1-brouillon-lg.jpg?v=2" width="375" height="812" loading="lazy" decoding="async" alt="Brouillon d’e-mail de suivi modifiable sur téléphone, avec le bouton Copier">
               </picture>
             </div>
           </div>
@@ -776,17 +643,17 @@
           <div class="p1-tab-stage" id="screen-3" hidden>
             <div class="p1-tab-phone">
               <picture>
-                <source media="(max-width: 639px)" srcset="captures/pass1-hors-ligne-sm.jpg">
-                <img src="captures/pass1-hors-ligne-lg.jpg" width="375" height="812" loading="lazy" decoding="async" alt="Capture réelle de l’écran Débrief de rendez-vous hors connexion de PASS1 avec choix Débrief RDV complet ou Sortie de visite 30 s">
+                <source media="(max-width: 639px)" srcset="captures/pass1-hors-ligne-sm.jpg?v=2">
+                <img src="captures/pass1-hors-ligne-lg.jpg?v=2" width="375" height="812" loading="lazy" decoding="async" alt="Fiche client de Madame Durand sur téléphone : étape Estimation faite, boutons Préparer le dossier vendeur et Rédiger l’annonce">
               </picture>
             </div>
           </div>
 
           <div class="p1-tab-stage" id="screen-4" hidden>
-            <div class="p1-tab-phone">
+            <div class="p1-tab-desk">
               <picture>
-                <source media="(max-width: 639px)" srcset="captures/pass1-brouillon-sm.jpg">
-                <img src="captures/pass1-brouillon-lg.jpg" width="375" height="812" loading="lazy" decoding="async" alt="Capture réelle d’un brouillon de relance vendeur modifiable dans PASS1 avec bouton Copier le texte et aucun envoi automatique">
+                <source media="(max-width: 639px)" srcset="captures/pass1-coach-sm.jpg?v=2">
+                <img src="captures/pass1-coach-lg.jpg?v=2" width="960" height="666" loading="lazy" decoding="async" alt="Écran Formation de PASS1 : coach de la semaine et simulations Défendre vos honoraires, Obtenir l’exclusivité, Recadrer un prix surestimé">
               </picture>
             </div>
           </div>
@@ -795,16 +662,16 @@
     </div>
   </section>
 
-  <!-- 8. ARCHITECTURE + MOMENT 2 line-carries-colour (ground-inverse) -->
+  <!-- 6. BOÎTE MAIL (ground-inverse, moment line-carries-colour) -->
   <section class="section ground-inverse" id="architecture" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="architecture-h">
     <div class="wrap">
       <div class="grid">
         <div class="span-5">
-          <h2 id="architecture-h">Architecture PASS1 et 8 briques open source</h2>
+          <h2 id="architecture-h">Votre boîte mail, branchée en deux minutes</h2>
         </div>
         <div class="span-6 start-7 stack-4">
-          <p class="t-lead">Un monolithe Python FastAPI et React 19 déployable sur PostgreSQL avec pgvector. Les dépendances open source sont inventoriées et cloisonnées par agence.</p>
-          <p><a class="link" href="https://github.com/craigbarns/PASS1" target="_blank" rel="noopener">Voir le dépôt GitHub craigbarns/PASS1</a></p>
+          <p class="t-lead">Gmail, Orange, Free, OVH, SFR ou la messagerie de votre réseau : PASS1 prépare vos e-mails, vous les validez, ils partent de votre adresse habituelle.</p>
+          <p>Sans boîte branchée, tout fonctionne aussi : vous copiez le texte en un clic.</p>
         </div>
       </div>
       <div class="p1-arch-frame fill">
@@ -812,53 +679,55 @@
           "layout": "hub",
           "size": "band",
           "ground": "rings",
-          "alt": "PASS1 relie FastAPI, React 19, PostgreSQL pgvector, Rust FSRS, Mistral AI, Gmail, Microsoft Entra ID et Docker.",
+          "alt": "PASS1 se relie à votre messagerie : Gmail, Microsoft, Orange, Free, OVH et les autres boîtes mail.",
           "center": { "label": "PASS1", "icon": "ui:compass" },
           "spokes": [
-            { "label": "FastAPI", "icon": "fastapi", "sub": "Python 3.12" },
-            { "label": "React 19", "icon": "react", "sub": "AG-UI SSE" },
-            { "label": "PostgreSQL", "icon": "postgres", "sub": "pgvector" },
-            { "label": "Rust FSRS", "icon": "rust", "sub": "Répétition" },
-            { "label": "Mistral AI", "icon": "mistral", "sub": "Routage UE" },
-            { "label": "Gmail", "icon": "gmail", "sub": "OAuth Fernet" },
-            { "label": "Microsoft", "icon": "logos:microsoft-icon", "sub": "Entra ID" },
-            { "label": "Docker", "icon": "docker", "sub": "Monolithe" }
+            { "label": "Gmail", "icon": "gmail", "sub": "Google" },
+            { "label": "Microsoft", "icon": "logos:microsoft-icon", "sub": "Outlook" },
+            { "label": "Orange", "icon": "ui:mail", "sub": "Messagerie" },
+            { "label": "Free", "icon": "ui:mail", "sub": "Messagerie" },
+            { "label": "OVH", "icon": "ui:mail", "sub": "Nom de domaine" },
+            { "label": "Autre", "icon": "ui:mail", "sub": "Toute boîte" }
           ]
         }</script></div>
       </div>
     </div>
   </section>
 
-  <!-- 8. FAQ (open answers, base ground — before #pilote so #faq is calm and not closing section) -->
+  <!-- 7. FAQ -->
   <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="grid">
         <div class="span-5 stack-4">
           <h2 id="faq-h">Questions fréquentes</h2>
-          <p>Périmètre technique, cloisonnement des agences et limites actuelles de la Vague 6.</p>
-          <p><a class="link" href="guide.html">Lire la notice d’utilisation</a></p>
+          <p>Une autre question ? Écrivez-nous depuis le formulaire plus bas.</p>
+          <p><a class="link" href="guide.html">Lire le guide d’utilisation</a></p>
         </div>
         <div class="span-6 start-7">
           <div class="faq">
             <div class="faq__item">
-              <h3>PASS1 remplace-t-il le CRM ?</h3>
-              <p>Non. PASS1 complète votre CRM ; toute synchronisation réseau se vérifie à part.</p>
+              <h3>Faut-il changer de logiciel ?</h3>
+              <p>Non. PASS1 travaille à côté de votre logiciel de transaction. Vous pouvez importer votre fichier clients et l’exporter à tout moment.</p>
             </div>
             <div class="faq__item">
-              <h3>PASS1 envoie-t-il des messages seul ?</h3>
-              <p>Jamais. Les relances restent en brouillon et tout envoi mail exige une validation SHA-256.</p>
+              <h3>PASS1 envoie-t-il des messages tout seul ?</h3>
+              <p>Jamais. Chaque e-mail est un brouillon que vous relisez. Il ne part qu’après votre accord.</p>
             </div>
             <div class="faq__item">
-              <h3>Le débrief PASS1 marche-t-il hors ligne ?</h3>
-              <p>Oui pour vos notes écrites dans l’onglet ouvert jusqu’à validation au retour du réseau.</p>
+              <h3>Et si la dictée comprend mal ?</h3>
+              <p>Vous corrigez le texte du débrief, même plus tard depuis l’historique. PASS1 refait la fiche, les relances et l’e-mail à partir de la version corrigée.</p>
             </div>
             <div class="faq__item">
-              <h3>Le coach PASS1 crédite-t-il des heures ALUR ?</h3>
-              <p>Non en bêta privée : la reconnaissance réglementaire reste à valider par l’organisme.</p>
+              <h3>Ça marche sur téléphone ?</h3>
+              <p>Oui. PASS1 s’ouvre dans le navigateur et s’ajoute à l’écran d’accueil comme une application. Si le réseau coupe pendant la saisie, votre texte est conservé.</p>
             </div>
             <div class="faq__item">
-              <h3>Comment PASS1 isole-t-il chaque agence ?</h3>
-              <p>Cloisonnement agence et conseiller sur PostgreSQL, invitations 72 h et chiffrement Fernet.</p>
+              <h3>Qui voit mes clients ?</h3>
+              <p>Vous et les responsables de votre agence. Les autres agences n’y ont jamais accès. Depuis les Réglages, vous exportez ou supprimez vos données quand vous le souhaitez.</p>
+            </div>
+            <div class="faq__item">
+              <h3>La Formation compte-t-elle pour la loi ALUR ?</h3>
+              <p>Non. Les entraînements servent à préparer vos rendez-vous ; ils ne remplacent pas une formation ALUR validée.</p>
             </div>
           </div>
         </div>
@@ -866,87 +735,92 @@
     </div>
   </section>
 
-  <!-- 9. PILOTE + BOOKING FORM + REAL PASS1 PILOT DASHBOARD CARD (base ground, g2m on phone) -->
+  <!-- 8. AGENCES + FORMULAIRE -->
   <section class="section g2m" id="pilote" aria-labelledby="pilote-h">
     <div class="wrap grid">
       <div class="span-5">
-        <h2 id="pilote-h">Ouvrir un pilote PASS1 de 10 à 50 conseillers</h2>
-        <p class="t-lead mt-4">La Vague 6 démarre par une démonstration locale de cinq minutes sur données fictives, sans toucher à votre CRM.</p>
+        <h2 id="pilote-h">Vous dirigez une agence ou un réseau ?</h2>
+        <p class="t-lead mt-4">Laissez vos coordonnées : nous vous rappelons pour une démonstration et l’ouverture de PASS1 à votre équipe.</p>
         <div class="p1-pilot-box">
-          <div class="ui ui-panel p1-pilot-ui" role="img" aria-label="Aperçu du tableau Bilan du pilote dans PASS1 Réglages Équipe">
+          <div class="ui ui-panel p1-pilot-ui" role="img" aria-label="Comment se déroule l’ouverture de PASS1 dans une agence">
             <div class="p1-pilot-ui__head">
-              <div class="ui-title">Bilan du pilote · Réglages Équipe</div>
-              <span class="ui-chip ui-chip--plain">Fenêtre 7 / 30 j</span>
+              <div class="ui-title">Ouverture pour votre agence</div>
+              <span class="ui-chip ui-chip--plain">30 jours</span>
             </div>
             <div class="p1-pilot-ui__grid" aria-hidden="true">
-              <div class="p1-pilot-ui__cell"><span>Activation agence</span><strong>Débriefs et relances</strong></div>
-              <div class="p1-pilot-ui__cell"><span>Rétention cohortes</span><strong>J7 et J30 Paris</strong></div>
-              <div class="p1-pilot-ui__cell"><span>Conversion déclarée</span><strong>Estimation → mandat</strong></div>
-              <div class="p1-pilot-ui__cell"><span>Accès contrôlés</span><strong>Invitations 72 h</strong></div>
+              <div class="p1-pilot-ui__cell"><span>Pour chaque conseiller</span><strong>Son propre compte</strong></div>
+              <div class="p1-pilot-ui__cell"><span>Pour le responsable</span><strong>Le suivi de l’équipe</strong></div>
+              <div class="p1-pilot-ui__cell"><span>Fichier clients</span><strong>Import et export</strong></div>
+              <div class="p1-pilot-ui__cell"><span>Logiciel actuel</span><strong>Vous le gardez</strong></div>
             </div>
             <ul class="p1-pilot-ui__steps" aria-hidden="true">
-              <li><span>01 · Démonstration locale</span><strong>5 min · Nantes</strong></li>
-              <li><span>02 · Ouverture agence</span><strong>10 à 50 conseillers</strong></li>
-              <li><span>03 · Suivi d’usage</span><strong>Cohortes J7 et J30</strong></li>
+              <li><span>01 · Démonstration</span><strong>20 minutes</strong></li>
+              <li><span>02 · Comptes de l’équipe</span><strong>Le jour même</strong></li>
+              <li><span>03 · Bilan ensemble</span><strong>Après 30 jours</strong></li>
             </ul>
-            <div class="p1-pilot-ui__foot">Hors périmètre bêta : crédit ALUR automatique et voix temps réel Phase 2.</div>
+            <div class="p1-pilot-ui__foot">Vous êtes agent indépendant ? <a href="https://pass1-app-production.up.railway.app/">Créez votre compte directement</a>.</div>
           </div>
         </div>
       </div>
       <div class="span-6 start-7">
-        <form class="form" action="mailto:pilote@pass1.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Votre demande de pilote est enregistrée." novalidate>
+        <form class="form" action="https://pass1-app-production.up.railway.app/api/public/pilot-requests" method="post" data-endpoint="https://pass1-app-production.up.railway.app/api/public/pilot-requests" data-sending="Envoi en cours…" data-sent="Merci, votre demande est bien arrivée. Nous vous rappelons rapidement." data-failed="La demande n’est pas partie (connexion interrompue). Vos réponses sont toujours là : réessayez." data-fix="{n} champ(s) à corriger." novalidate>
           <div class="field">
             <label for="f-name">Nom complet</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" aria-describedby="f-name-err">
             <p class="field__error" id="f-name-err" hidden>Indiquez votre prénom et votre nom.</p>
           </div>
           <div class="field">
             <label for="f-email">E-mail professionnel</label>
             <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-            <p class="field__error" id="f-email-err" hidden>Saisissez une adresse e-mail professionnelle contenant un @.</p>
+            <p class="field__error" id="f-email-err" hidden>Saisissez une adresse e-mail valide.</p>
           </div>
           <div class="field">
-            <label for="f-agency">Réseau ou agence</label>
-            <input id="f-agency" name="agency" type="text" autocomplete="organization" required aria-describedby="f-agency-err">
+            <label for="f-agency">Agence ou réseau</label>
+            <input id="f-agency" name="agency" type="text" autocomplete="organization" required minlength="2" aria-describedby="f-agency-err">
             <p class="field__error" id="f-agency-err" hidden>Indiquez le nom de votre agence ou de votre réseau.</p>
           </div>
           <div class="field">
-            <label for="f-size">Nombre de conseillers envisagé</label>
-            <input id="f-size" name="size" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="f-size-err">
-            <p class="field__error" id="f-size-err" hidden>Indiquez un effectif en chiffres, entre 10 et 50 conseillers.</p>
+            <label for="f-size">Nombre de conseillers (optionnel)</label>
+            <input id="f-size" name="size" type="text" inputmode="numeric" pattern="[0-9]{1,5}" autocomplete="off" aria-describedby="f-size-err">
+            <p class="field__error" id="f-size-err" hidden>Indiquez un nombre en chiffres.</p>
           </div>
           <div class="field field--full">
-            <label for="f-mail">Messagerie d’agence envisagée</label>
+            <label for="f-mail">Votre messagerie</label>
             <select id="f-mail" name="mail">
-              <option value="sans">Sans connecteur au démarrage</option>
+              <option value="none">Je ne sais pas encore</option>
               <option value="gmail">Gmail / Google Workspace</option>
-              <option value="microsoft">Microsoft 365 / Entra ID</option>
+              <option value="microsoft">Outlook / Microsoft 365</option>
+              <option value="imap">Autre boîte mail (Orange, Free, OVH…)</option>
             </select>
           </div>
           <div class="field field--full">
-            <label for="f-context">CRM actuel et priorités du pilote (optionnel)</label>
+            <label for="f-context">Votre logiciel actuel et vos attentes (optionnel)</label>
             <textarea id="f-context" name="context" rows="4"></textarea>
           </div>
+          <div class="p1-hp" aria-hidden="true">
+            <label for="f-website">Ne pas remplir</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
           <div class="btn-row">
-            <button class="btn btn--primary" type="submit">Demander un pilote</button>
+            <button class="btn btn--primary" type="submit">Être rappelé</button>
           </div>
           <p class="form__status" role="status" data-form-status></p>
-          <p class="t-small">Séance de démonstration locale en cinq minutes sur données fictives, sans envoi réel.</p>
+          <p class="t-small">Vos coordonnées servent uniquement à vous recontacter au sujet de PASS1. <a href="privacy.html">Confidentialité</a></p>
         </form>
       </div>
     </div>
   </section>
 </main>
 
-<!-- 10. FOOTER.CLOSING (dealt: close-type + footer-columns) -->
+<!-- FOOTER -->
 <footer class="footer closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">Tester PASS1 avec votre équipe</h2>
-        <p>Démonstration locale en cinq minutes et pilote privé de 10 à 50 conseillers.</p>
+        <h2 id="close-h">Essayez PASS1 sur votre prochain rendez-vous</h2>
+        <p>Créez votre compte en une minute, dictez votre premier débrief ce soir.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#pilote">Demander un pilote<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://pass1-app-production.up.railway.app/">Créer mon compte<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -955,39 +829,38 @@
             <svg class="p1-logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0B1714"/><circle cx="32" cy="32" r="17" fill="none" stroke="#34D399" stroke-width="3.5"/><path d="M39.5 24.5 35 35l-10.5 4.5L29 29z" fill="#34D399"/></svg>
             PASS1
           </a>
-          <p class="footer__lede">Copilote immobilier édité par PASS FORMATION.</p>
+          <p class="footer__lede">Le copilote des agents immobiliers, édité par PASS FORMATION.</p>
         </div>
         <div class="span-2 footer__col">
           <h3>Produit</h3>
           <ul>
-            <li><a href="#workspace">Poste de travail</a></li>
-            <li><a href="#univers">7 univers</a></li>
+            <li><a href="#features">Fonctions</a></li>
+            <li><a href="#parcours">Écrans</a></li>
           </ul>
         </div>
         <div class="span-2 footer__col">
-          <h3>Fonctions</h3>
+          <h3>Application</h3>
           <ul>
-            <li><a href="#features">4 fonctions</a></li>
-            <li><a href="#parcours">4 écrans réels</a></li>
+            <li><a href="https://pass1-app-production.up.railway.app/">Créer un compte</a></li>
+            <li><a href="https://pass1-app-production.up.railway.app/?connexion">Se connecter</a></li>
           </ul>
         </div>
         <div class="span-2 footer__col">
-          <h3>Architecture</h3>
+          <h3>Aide</h3>
           <ul>
-            <li><a href="#architecture">Socle technique</a></li>
-            <li><a href="https://github.com/craigbarns/PASS1" target="_blank" rel="noopener">GitHub PASS1</a></li>
-          </ul>
-        </div>
-        <div class="span-2 footer__col">
-          <h3>Pilote</h3>
-          <ul>
-            <li><a href="#pilote">Ouvrir un pilote</a></li>
+            <li><a href="guide.html">Guide d’utilisation</a></li>
             <li><a href="#faq">Questions</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Agences</h3>
+          <ul>
+            <li><a href="#pilote">Être rappelé</a></li>
           </ul>
         </div>
       </div>
       <div class="footer__legal">
-        <span><span>&copy; 2026 PASS FORMATION</span><a href="guide.html">Notice</a><a href="privacy.html">Confidentialité</a><a href="terms.html">Conditions</a></span>
+        <span><span>&copy; 2026 PASS FORMATION</span><a href="mentions-legales.html">Mentions légales</a><a href="privacy.html">Confidentialité</a><a href="terms.html">Conditions</a></span>
         <div class="socials"></div>
         <span class="credits">Noms et logos : marques de leurs propriétaires.</span>
       </div>
@@ -996,7 +869,7 @@
 </footer>
 
 <nav class="actionbar" aria-label="Action rapide">
-  <a class="btn btn--primary" href="#pilote">Demander un pilote</a>
+  <a class="btn btn--primary" href="https://pass1-app-production.up.railway.app/">Essayer PASS1</a>
 </nav>
 
 <script type="module" src="assets/system.js"></script>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PASS1 : le copilote des agents immobiliers</title>
-<meta name="description" content="Dictez votre débrief après le rendez-vous : PASS1 met à jour la fiche client, programme vos relances et prépare l’e-mail de suivi. Dossier vendeur, annonce et entraînement inclus.">
+<title>PASS1 : copilote et formation continue des agents immobiliers</title>
+<meta name="description" content="Copilote et outil de formation continue des agents immobiliers : débrief dicté, relances, e-mail de suivi, dossier vendeur, et entraînement chaque semaine sur vos vraies objections.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PASS1">
-<meta property="og:title" content="PASS1 : le copilote des agents immobiliers">
+<meta property="og:title" content="PASS1 : copilote et formation continue des agents immobiliers">
 <meta property="og:description" content="Un débrief dicté, et la fiche, les relances et l’e-mail de suivi sont prêts. Rien ne part sans vous.">
 <meta property="og:image" content="https://web-production-15dd9981.up.railway.app/share.jpg">
 <meta property="og:url" content="https://web-production-15dd9981.up.railway.app/">
@@ -171,6 +171,8 @@
     :where(main > :is(section, .section):not(.hero, .section--hero), footer.closing) { display: flex; flex-direction: column; }
     main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
   }
+  /* Titre d'accueil plus long (copilote + formation continue) : plus large, sur deux lignes */
+  @media (min-width: 1024px) { .hero--centred .hero__c { max-width: 1080px; } .hero--centred #hero-h { max-width: 1080px; font-size: clamp(48px, 4.4vw, 64px); } .hero--centred .hero__lead { max-width: 680px; margin-inline: auto; } }
   /* Honeypot anti-spam : hors écran, jamais vu ni atteint au clavier */
   .p1-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   /* « Se connecter » : dans les actions sur grand écran, dans le menu sur mobile */
@@ -363,9 +365,9 @@
     <div class="wrap">
       <div class="hero-text">
         <div class="hero__c">
-          <a class="pill" href="https://pass1-app-production.up.railway.app/"><span>Bêta ouverte</span><span class="muted">Ordinateur et téléphone</span></a>
-          <h1 id="hero-h">Le copilote des agents immobiliers</h1>
-          <p class="hero__lead">Dictez votre débrief en sortant du rendez-vous. PASS1 met à jour la fiche client, programme vos relances et prépare l’e-mail de suivi. Vous relisez, vous envoyez.</p>
+          <a class="pill" href="https://pass1-app-production.up.railway.app/"><span>Bêta ouverte</span><span class="muted">Copilote et formation continue</span></a>
+          <h1 id="hero-h">Le copilote et la formation continue des agents immobiliers</h1>
+          <p class="hero__lead">Dictez votre débrief en sortant du rendez-vous : PASS1 met à jour la fiche, programme vos relances et prépare l’e-mail de suivi. Puis il vous entraîne sur les objections que vous venez d’entendre, pour progresser à chaque rendez-vous.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="https://pass1-app-production.up.railway.app/">Créer mon compte<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
             <a class="btn btn--secondary" href="#pilote">Équiper mon agence</a>
@@ -452,9 +454,9 @@
             <p>Une question, un courrier, un calcul de frais de notaire : demandez.</p>
           </li>
           <li>
-            <span class="rows__name">Formation</span>
-            <span class="rows__value">Jeux de rôle</span>
-            <p>Entraînez-vous face à un vendeur fictif sur les honoraires ou l’exclusivité.</p>
+            <span class="rows__name">Formation continue</span>
+            <span class="rows__value">Jeux de rôle · Révisions</span>
+            <p>Entraînement oral face à un client fictif, modules et révisions, argumentaires d’équipe.</p>
           </li>
         </ul>
         <p class="mt-4"><a class="link" href="https://pass1-app-production.up.railway.app/">Ouvrir PASS1 sur mon téléphone</a></p>
@@ -566,24 +568,20 @@
         </article>
 
         <article class="card card--row card--open m-nolift span-6">
-          <h3>Un client retrouvé en deux secondes</h3>
-          <p>Tapez un nom, une ville ou un numéro : la fiche s’ouvre, avec l’historique et la prochaine relance.</p>
+          <h3>Formez-vous en continu</h3>
+          <p>Le coach de la semaine repère l’objection qui revient dans vos débriefs et vous propose l’exercice. Les révisions reviennent au bon moment pour ancrer l’essentiel.</p>
           <div class="panel" data-fx="fluted-glass" data-fx-seed="21" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#13261f","accent":"#6c8e63"}' data-fx-params='{"speed":0,"ribWidth":32,"distortion":0.42,"calm":0.55,"calmY":0.85}'>
             <div class="stage stage--fade-b">
-              <div class="at-rise fit" style="--fit-max:390px;--ax:max(24px, 50% - 195px);--ay:64px;--ay-sm:16px" data-ui-loop>
-                <div class="ui ui-panel ui-search" data-ui="search">
-                  <div class="ui-search__field">
-                    <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
-                    <span class="ui-search__q"><span data-search-q>deschamps</span><i class="ui-search__caret"></i></span>
-                    <kbd class="ui-search__kbd">⌘K</kbd>
-                  </div>
-                  <div class="ui-search__group">Clients et dossiers</div>
-                  <ul class="ui-search__list" data-search-list>
-                    <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg></span><span class="ui-search__t">Claire <b>Deschamps</b></span><span class="ui-search__m">Procé</span></li>
-                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Dossier vendeur</span><span class="ui-search__m">PDF</span></li>
-                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-search__t">Relance jeudi 09:30</span><span class="ui-search__m">Agenda</span></li>
+              <div class="at-rise fit" style="--fit-max:390px;--ax:max(24px, 50% - 195px);--ay:64px;--ay-sm:16px" data-ui-still>
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head"><div class="ui-title">Ma formation de la semaine</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 sur 4</div></div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.75"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Simulation · Défendre vos honoraires</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Révision · Loi Hoguet et ALUR</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Révision · DPE et loi Climat</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Coach · Obtenir l’exclusivité</span></li>
                   </ul>
-                  <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span></div>
                 </div>
               </div>
             </div>
@@ -618,7 +616,7 @@
             <p>Sur la fiche, l’étape du vendeur, ses coordonnées et un accès direct au dossier vendeur, à l’annonce et à un entraînement sur ce client.</p>
           </div>
           <div class="p1-panel-copy" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
-            <p>Défendre vos honoraires, obtenir l’exclusivité, recadrer un prix : le client fictif vous répond, à l’écrit ou à voix haute, puis vous recevez une note et des pistes.</p>
+            <p>La formation continue au quotidien : défendre vos honoraires, obtenir l’exclusivité, recadrer un prix. Le client fictif vous répond, à l’écrit ou à voix haute, puis vous recevez une note et des pistes.</p>
           </div>
         </div>
 
@@ -727,8 +725,8 @@
               <p>Vous et les responsables de votre agence. Les autres agences n’y ont jamais accès. Depuis les Réglages, vous exportez ou supprimez vos données quand vous le souhaitez.</p>
             </div>
             <div class="faq__item">
-              <h3>La Formation compte-t-elle pour la loi ALUR ?</h3>
-              <p>Non. Les entraînements servent à préparer vos rendez-vous ; ils ne remplacent pas une formation ALUR validée.</p>
+              <h3>PASS1 est-il un outil de formation continue ?</h3>
+              <p>Oui. Chaque semaine, la rubrique Formation vous fait travailler les objections relevées dans vos débriefs, puis vous révisez les fondamentaux : loi Hoguet et ALUR, estimation, mandat exclusif, honoraires, DPE et loi Climat. Pendant la bêta, ces entraînements ne donnent pas encore lieu à des heures ALUR.</p>
             </div>
           </div>
         </div>
@@ -819,7 +817,7 @@
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">Essayez PASS1 sur votre prochain rendez-vous</h2>
-        <p>Créez votre compte en une minute, dictez votre premier débrief ce soir.</p>
+        <p>Créez votre compte en une minute, dictez votre premier débrief ce soir et entraînez-vous dès demain.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="https://pass1-app-production.up.railway.app/">Créer mon compte<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
@@ -830,7 +828,7 @@
             <svg class="p1-logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0B1714"/><circle cx="32" cy="32" r="17" fill="none" stroke="#34D399" stroke-width="3.5"/><path d="M39.5 24.5 35 35l-10.5 4.5L29 29z" fill="#34D399"/></svg>
             PASS1
           </a>
-          <p class="footer__lede">Le copilote des agents immobiliers, édité par PASS FORMATION.</p>
+          <p class="footer__lede">Copilote et outil de formation continue des agents immobiliers, édité par PASS FORMATION.</p>
         </div>
         <div class="span-2 footer__col">
           <h3>Produit</h3>

@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="fr" data-type="software" data-radius="soft" data-ground="sage" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PASS1 : copilote immobilier pour conseillers et réseaux</title>
+<meta name="description" content="PASS1 réunit débrief de visite, relances sourcées, lecture documentaire et entraînement commercial pour les conseillers immobiliers, en complément du CRM.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PASS1">
+<meta property="og:title" content="PASS1 : copilote immobilier pour conseillers et réseaux">
+<meta property="og:description" content="Débrief hors connexion, relances sourcées et entraînement commercial pour les agences immobilières.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f4">
+<link rel="canonical" href="https://pass1.fr/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400..700&family=Chivo+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f6f7f4; --p-surface: #e8ede9; --p-ink: #13261f; --p-muted: #4b5b55;
+  --p-accent: #0f5d4e; --p-accent-ink: #f6f7f4; --p-action: #0f5d4e; --p-action-ink: #f6f7f4;
+  --p-inv-bg: #13261f; --p-inv-surface: #20322b; --p-inv-ink: #f6f7f4; --p-inv-muted: #98a19b;
+  --p-inv-accent: #f6f7f4; --p-inv-accent-ink: #13261f; --p-inv-action: #f6f7f4; --p-inv-action-ink: #13261f;
+  --font-display: "Chivo", system-ui, sans-serif;
+  --font-text: "Chivo", system-ui, sans-serif;
+  --font-mono: "Chivo Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.96;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/files/fragment.css">
+<link rel="stylesheet" href="assets/ui/search/fragment.css">
+<link rel="stylesheet" href="assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
+<style>
+  /* Brand compass SVG in nav and footer */
+  .p1-logo { width: 24px; height: 24px; flex: none; display: block; border-radius: 6px; }
+  .menu-card .panel { --p-h: 184px; }
+
+  /* Hero lead at full ink contrast (7:1+), visible secondary button outline, and PASS1 live workspace mockup */
+  .hero--centred .hero__lead { color: var(--ink); }
+  .hero--centred .btn--secondary { background: transparent; border: 1.5px solid color-mix(in oklab, var(--ink) 55%, transparent); color: var(--ink); }
+  .hero--centred .btn--secondary:hover { background: var(--surface); border-color: var(--ink); }
+  .hero--centred .hero__window { background: #cdd6c6; }
+  .hero--centred .hero__window .loop-pause:focus-visible { outline: 2px solid #0f5d4e; outline-offset: 2px; }
+  .p1-win {
+    background: #0d1d18; color: #e8f0ec; border-radius: 12px; overflow: hidden;
+    font: 400 13.5px/1.45 var(--font-text); text-align: left;
+    --bg: #0d1d18; --ink: #f2f7f4; --action: #86efc4;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .09), 0 28px 64px -28px rgb(8 20 16 / .65);
+  }
+  .p1-win .loop-pause:focus-visible { outline: 2px solid #86efc4; outline-offset: 2px; background: #1c3a30; color: #f2f7f4; }
+  .p1-win__bar {
+    display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 14px;
+    border-bottom: 1px solid rgb(255 255 255 / .08); font-size: 13px; color: #a7bdb4;
+  }
+  .p1-win__dots { display: flex; gap: 6px; }
+  .p1-win__dots i { width: 9px; height: 9px; border-radius: 50%; background: #2c433b; }
+  .p1-win__bar b { color: #f2f7f4; font-weight: 500; }
+  .p1-win__sp { flex: 1; }
+  .p1-win__body { display: grid; grid-template-columns: 248px 1fr; align-items: start; min-height: 360px; }
+  .p1-inbox { border-right: 1px solid rgb(255 255 255 / .08); padding: 10px; display: grid; align-content: start; gap: 3px; }
+  .p1-inbox__q {
+    height: 32px; margin-bottom: 6px; border-radius: 8px; background: rgb(255 255 255 / .07);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 10px; color: #b4c8c0; font-size: 13px;
+  }
+  .p1-inbox__item { display: grid; grid-template-columns: 28px 1fr auto; gap: 1px 10px; padding: 8px; border-radius: 8px; font-size: 13px; }
+  .p1-inbox__item.is-on { background: rgb(52 211 153 / .12); }
+  .p1-inbox__item i {
+    grid-row: 1 / span 2; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+    font: 600 12px/1 var(--font-text); font-style: normal; color: #0c1f19;
+  }
+  .p1-inbox__item b { font-weight: 500; color: #f2f7f4; }
+  .p1-inbox__item time { color: #9db4ab; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .p1-inbox__item span { grid-column: 2 / -1; color: #b2c5bd; }
+  .p1-convo { padding: 14px 18px; display: grid; gap: 9px; align-content: start; min-width: 0; }
+  .p1-msg { max-width: 88%; padding: 9px 13px; border-radius: 12px; line-height: 1.45; font-size: 13.5px; }
+  .p1-msg--me { justify-self: end; background: #e9f2ee; color: #0f211b; border-bottom-right-radius: 4px; }
+  .p1-msg--bot { background: #162b24; color: #eef5f1; border-bottom-left-radius: 4px; }
+  .p1-msg--bot small { display: inline; margin-left: 8px; color: #9de2c4; font-size: 12px; white-space: nowrap; }
+  .p1-tool { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #b2c5bd; }
+  .p1-tool::before { content: ""; width: 13px; height: 13px; border-radius: 50%; border: 2px solid #34d399; border-right-color: transparent; flex: none; }
+  .p1-acts { display: flex; gap: 8px; }
+  .p1-acts span {
+    height: 28px; padding: 0 11px; border-radius: 6px; display: inline-flex; align-items: center;
+    font-size: 12.5px; font-weight: 500; background: #0f5d4e; color: #f6f7f4;
+  }
+  .p1-acts span + span { background: rgb(255 255 255 / .12); color: #eef5f1; }
+  @media (max-width: 639px) {
+    .p1-win__body { grid-template-columns: 1fr; }
+    .p1-inbox, .p1-win__bar .p1-win__sp ~ span, .p1-tool, .p1-msg--bot small { display: none; }
+    .p1-convo { padding: 12px 14px; gap: 8px; }
+    .p1-msg { font-size: 13px; max-width: 100%; }
+  }
+
+  /* Real PASS1 desktop screenshot window in #workspace */
+  #workspace .p1-shot-win {
+    margin-top: var(--s-6); width: 100%; min-height: 0; border-radius: var(--r-lg); overflow: hidden;
+    background: #0d1d18; border: 1px solid var(--line-strong);
+    box-shadow: 0 24px 60px -28px rgb(11 23 20 / .28);
+  }
+  #workspace .p1-shot-win picture,
+  #workspace .p1-shot-win img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+
+  /* 7 univers & 21 vues section (#univers) with real PASS1 light + dark mobile PWA captures */
+  #univers .p1-u-rows { margin-top: var(--s-5); }
+  #univers .p1-u-rows > li { padding-block: 11px; gap: 2px var(--s-4); }
+  #univers .p1-u-rows > li:first-child { padding-top: 0; }
+  #univers .p1-u-rows .rows__name { font-size: var(--t-body); color: var(--ink); }
+  #univers .p1-u-rows .rows__value { font-size: var(--t-small); color: var(--ink); font-weight: 500; }
+  #univers .p1-u-rows > li > p { font-size: var(--t-small); color: var(--ink); line-height: 1.45; }
+  #univers .p1-phone-wrap {
+    height: 660px; padding: 24px; border-radius: var(--r-lg); background: var(--surface);
+    border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 20px; overflow: hidden;
+  }
+  #univers .p1-phone-bezel {
+    width: 262px; max-width: 100%; max-height: 100%; aspect-ratio: 375 / 812; flex: 0 1 auto;
+    border-radius: 24px; overflow: hidden; background: #0b1714;
+    border: 5px solid #0b1714; box-shadow: 0 22px 48px -22px rgb(11 23 20 / .45);
+  }
+  #univers .p1-phone-bezel img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+  /* Real PASS1 screenshots inside #parcours tabs */
+  #parcours .p1-tab-stage {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  #parcours .p1-tab-phone {
+    height: 100%; max-height: 536px; aspect-ratio: 375 / 812; width: auto; max-width: 100%;
+    border-radius: 24px; overflow: hidden; background: #ffffff;
+    border: 5px solid #0b1714; box-shadow: 0 22px 50px -22px rgb(11 23 20 / .45);
+  }
+  #parcours .p1-tab-desk {
+    width: 100%; height: 100%;
+    border-radius: 12px; overflow: hidden; background: #ffffff;
+    border: 1px solid rgb(19 38 31 / .18); box-shadow: 0 22px 50px -22px rgb(11 23 20 / .38);
+  }
+  #parcours .p1-tab-phone picture,
+  #parcours .p1-tab-phone img,
+  #parcours .p1-tab-desk picture,
+  #parcours .p1-tab-desk img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+
+  /* Statement moment (letters-assemble): clip vertical scatter inside its section */
+  #statement { overflow: clip; }
+  #statement .mo-la__sub { margin-top: var(--s-5); color: var(--ink); }
+  #statement .p1-stmt-facts { margin-top: var(--s-4); display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-7); color: var(--ink); font-size: var(--t-body); font-variant-numeric: tabular-nums; }
+  #statement .p1-stmt-facts span { display: inline-flex; align-items: baseline; gap: var(--s-2); }
+  #statement .p1-stmt-facts b { font-weight: 500; font-size: var(--t-lead); color: var(--accent); }
+
+  /* Card panels, split frames, diagram band, pilot dashboard card */
+  #terrain .frame--split { aspect-ratio: auto; height: 580px; }
+  #terrain .p1-plain-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-2); }
+  #terrain .p1-plain-list li { color: var(--ink); font-size: var(--t-body); line-height: 1.5; }
+  #features .panel { --p-h: 320px; }
+  #features .ui-doc__page { padding-right: 148px; }
+  #parcours .tab[aria-selected="true"] { background: var(--action); color: var(--action-ink); border-color: var(--action); }
+  #parcours .frame--split { aspect-ratio: auto; height: 580px; padding: 0; }
+  #parcours .p1-panel-copy { margin-top: var(--s-5); display: grid; gap: var(--s-4); align-content: start; min-height: 148px; }
+  #architecture.mo-lc { --mo-gap: 24px; }
+  #architecture .p1-arch-frame { margin-top: var(--s-6); border-radius: var(--r-lg); background: var(--p-inv-surface); border: 1px solid color-mix(in oklab, var(--p-inv-ink) 12%, transparent); overflow: hidden; }
+  #architecture .p1-arch-frame > .dg { width: 100%; height: 100%; }
+
+  /* Compact PASS1 "Bilan du pilote" UI card inside #pilote */
+  #pilote .p1-pilot-box {
+    margin-top: var(--s-5); padding: var(--s-5); border-radius: var(--r-lg);
+    background: var(--surface); border: 1px solid var(--line); display: flex; align-items: stretch;
+  }
+  .p1-pilot-ui { width: 100%; padding: 20px; display: flex; flex-direction: column; gap: 16px; max-width: 100%; min-width: 0; overflow: hidden; }
+  .p1-pilot-ui__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .p1-pilot-ui__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .p1-pilot-ui__cell { padding: 11px 13px; border-radius: 8px; background: #eef2ef; display: grid; gap: 2px; min-width: 0; }
+  .p1-pilot-ui__cell span { font-size: 12px; color: #43544d; }
+  .p1-pilot-ui__cell strong { font-size: 15px; font-weight: 500; color: #13261f; font-variant-numeric: tabular-nums; }
+  .p1-pilot-ui__steps { margin: 0; padding: 14px 0 0; border-top: 1px solid var(--u-line); display: grid; gap: 8px; font-size: 13px; color: #13261f; }
+  .p1-pilot-ui__steps li { display: flex; justify-content: space-between; gap: 12px; }
+  .p1-pilot-ui__steps span { color: #43544d; font-variant-numeric: tabular-nums; }
+  .p1-pilot-ui__foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--u-line); font-size: 12.5px; color: #43544d; }
+
+  @media (min-width: 1024px) {
+    #faq .faq > .faq__item { padding: 34px 0; }
+    #faq .faq > .faq__item:first-child { padding-top: 0; }
+    #pilote .p1-pilot-box { min-height: 468px; }
+    #pilote .form { gap: var(--s-5); }
+    #pilote .field textarea { min-height: 196px; }
+  }
+
+  /* Laptop 1024-1279 */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #univers .p1-phone-wrap { height: 580px; padding: 18px; gap: 14px; }
+    #univers .p1-phone-bezel { width: 186px; }
+    #architecture .p1-arch-frame { min-height: 440px; }
+    #pilote .p1-pilot-box { min-height: 400px; }
+  }
+
+  /* Tablet 640-1023 (judged at 820x1180 and 768x1024) */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #workspace .p1-shot-win { max-height: 500px; }
+    #univers > .wrap.grid { row-gap: var(--s-5); }
+    #univers .p1-u-rows { margin-top: var(--s-4); }
+    #univers .p1-u-rows > li { padding-block: 8px; }
+    #univers .p1-phone-wrap { height: 340px; padding: 18px; gap: 20px; }
+    #univers .p1-phone-bezel { width: 240px; height: 100%; aspect-ratio: auto; }
+    #terrain .grid { row-gap: var(--s-7); }
+    #terrain .frame--split { height: 340px; }
+    #features { --h: 2; }
+    #features .panel { --p-h: 248px; }
+    #features > .wrap > .grid .panel { --p-h: 272px; }
+    #parcours .grid { row-gap: var(--s-7); }
+    #parcours .frame--split { height: 380px; }
+    #parcours .p1-tab-stage { padding: 16px; }
+    #parcours .p1-tab-phone { max-height: 340px; }
+    #parcours .p1-panel-copy { min-height: 112px; }
+    #architecture .p1-arch-frame { min-height: 400px; }
+    #pilote > .wrap.grid { row-gap: var(--s-5); }
+    #pilote .p1-pilot-box { margin-top: var(--s-4); padding: var(--s-4); }
+    #pilote .p1-pilot-ui { padding: 14px 16px; gap: 10px; }
+    #pilote .p1-pilot-ui__steps { display: none; }
+    #pilote .form { gap: var(--s-3); }
+    #pilote .field textarea { min-height: 76px; }
+  }
+
+  /* Footer grid track clamping so flex legal row never forces max-content width on phones */
+  .closing__links { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  .closing__links > * { min-width: 0; }
+  .closing__links .footer__legal { width: 100%; max-width: 100%; }
+  .closing__links .footer__legal > span { display: inline-flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+
+  /* Phone <= 639 (judged at 390x844 and 320x640) */
+  @media (max-width: 639px) {
+    #workspace .p1-shot-win { margin-top: var(--s-4); border-radius: var(--r-md); }
+    #univers > .wrap.grid { grid-template-columns: minmax(0, 1fr); }
+    #univers .p1-u-rows { margin-top: var(--s-3); }
+    #univers .p1-u-rows > li { padding-block: 7px; gap: 1px var(--s-3); }
+    #univers .p1-u-rows .rows__name { font-size: 14.5px; }
+    #univers .p1-u-rows .rows__value { font-size: 12.5px; max-width: none; white-space: nowrap; }
+    #univers .p1-u-rows > li > p { font-size: 13px; line-height: 1.35; grid-column: 1 / -1; }
+    #univers .p1-phone-wrap { height: 590px; padding: 18px; }
+    #univers .p1-phone-bezel { width: 256px; border-radius: 22px; border-width: 5px; }
+    #univers .p1-phone-bezel--alt { display: none; }
+    #terrain .grid { row-gap: var(--s-4); }
+    #terrain .stack-5 { gap: var(--s-3); }
+    #terrain .p1-plain-list { gap: var(--s-1); }
+    #terrain .frame--split { height: 174px; }
+    #features { --hm: 2; }
+    #features .panel { --p-h: 152px; }
+    #features .stage { --fade-h: 28px; }
+    #features .ui-tg { padding-block: 6px; }
+    #features .ui-doc { padding-right: 0; }
+    #features .ui-doc__page { padding: 14px 16px; }
+    #features .ui-doc__note { position: static; width: auto; margin-top: 8px; padding: 8px 10px; }
+    #parcours .section-head { margin-bottom: var(--s-3); gap: var(--s-2); }
+    #parcours .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #parcours .grid { row-gap: var(--s-3); }
+    #parcours .frame--split { height: 196px; }
+    #parcours .p1-tab-stage { padding: 10px; }
+    #parcours .p1-tab-phone { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; border-radius: 10px; border: 1px solid rgb(19 38 31 / .18); }
+    #parcours .p1-tab-desk { height: 100%; width: 100%; aspect-ratio: auto; border-radius: 10px; }
+    #parcours .p1-panel-copy { margin-top: var(--s-2); gap: var(--s-2); min-height: 0; }
+    #architecture .p1-arch-frame { min-height: 310px; }
+    #faq .grid { row-gap: var(--s-4); }
+    #faq .stack-4 { gap: var(--s-2); }
+    #faq .faq > .faq__item { padding: var(--s-2) 0; gap: 2px; }
+    #faq .faq > .faq__item > h3 { font-size: var(--t-body); line-height: 1.3; }
+    #faq .faq > .faq__item p { font-size: var(--t-body); line-height: 1.4; }
+    #pilote > .wrap.grid { grid-template-columns: minmax(0, 1fr); }
+    #pilote .p1-pilot-box { margin-top: var(--s-4); padding: var(--s-3); }
+    #pilote .p1-pilot-ui { padding: 14px; gap: 10px; }
+    #pilote .p1-pilot-ui__steps { display: none; }
+    #pilote .form { gap: 8px; }
+    #pilote .field { gap: 4px; }
+    #pilote .field textarea { height: 68px; min-height: 68px; padding-block: 8px; }
+    #pilote .form__status:empty { margin-top: -8px; }
+    footer.closing > .wrap { row-gap: var(--s-4); }
+    .footer.closing .closing__cta { gap: var(--s-3); }
+    .footer.closing .closing__cta .section-head { gap: var(--s-2); }
+    .footer.closing .closing__links { gap: var(--s-3); }
+    .footer.closing .closing__links > .grid { row-gap: var(--s-3); }
+    .footer.closing .closing__links .stack-4 { gap: var(--s-1); }
+    .footer.closing .footer__lede { font-size: var(--t-body); }
+    .footer.closing .footer__col h3 { margin-bottom: var(--s-1); }
+    .footer.closing .footer__col ul { gap: 0; }
+    .footer.closing .footer__legal { flex-direction: column; align-items: flex-start; gap: var(--s-1); margin-top: var(--s-2); padding-top: var(--s-2); }
+    .footer.closing .footer__legal > span { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
+    .footer.closing .footer__legal .credits { white-space: normal; max-width: 100%; flex-basis: auto; }
+  }
+  @media (max-width: 359px) {
+    .p1-pilot-ui__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: palette PASS1 brand (#f6f7f4 / #e8ede9 / #13261f / #0f5d4e via start.mjs brand), type chivo,
+           hero centred, nav nav-cards, close close-type, footer footer-columns, rhythm space (+ dark band for moment),
+           buttons pill, mark client SVG (PASS1 compass), lit-ground sage, effect silk-folds, card-ground fluted-glass
+     moments: letters-assemble (#statement), line-carries-colour (#architecture) -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Aller au contenu</a>
+    <a class="nav__logo" href="#top">
+      <svg class="p1-logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0B1714"/><circle cx="32" cy="32" r="17" fill="none" stroke="#34D399" stroke-width="3.5"/><path d="M39.5 24.5 35 35l-10.5 4.5L29 29z" fill="#34D399"/></svg>
+      PASS1
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <div class="nav__item">
+        <a class="nav__link" href="#workspace">Produit <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="#workspace">
+              <div class="panel">
+                <div class="stage stage--fade-br"><div class="at-corner" style="--ax:20px;--ay:20px" data-ui-still>
+                  <div class="ui ui-panel ui-search" data-ui="search">
+                    <div class="ui-search__field">
+                      <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                      <span class="ui-search__q"><span data-search-q>claire nantes</span></span>
+                      <kbd class="ui-search__kbd">⌘K</kbd>
+                    </div>
+                    <ul class="ui-search__list" data-search-list>
+                      <li class="ui-search__row is-sel"><span class="ui-search__t"><b>Claire</b> Deschamps</span><span class="ui-search__m">Procé</span></li>
+                      <li class="ui-search__row"><span class="ui-search__t">Relance 09:30</span><span class="ui-search__m">Agenda</span></li>
+                    </ul>
+                  </div>
+                </div></div>
+              </div>
+              <span class="t-card">Poste de travail</span>
+              <span class="t-small muted">Trois priorités sourcées et vos relances datées.</span>
+            </a>
+            <a class="menu-card span-4" href="#univers">
+              <div class="panel">
+                <div class="stage stage--fade-br"><div class="at-corner" style="--ax:20px;--ay:20px" data-ui-still>
+                  <div class="ui ui-panel ui-checks" data-ui="checklist">
+                    <div class="ui-checks__head"><div class="ui-title">7 univers PASS1</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>21 vues</div></div>
+                    <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
+                    <ul class="ui-checks__list">
+                      <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Prospection DPE · DVF</span></li>
+                      <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Dossiers PDF et 5 calculs</span></li>
+                      <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Coach oral et bilan pilote</span></li>
+                    </ul>
+                  </div>
+                </div></div>
+              </div>
+              <span class="t-card">7 univers et 21 vues</span>
+              <span class="t-small muted">Prospection DPE-DVF, dossiers, calculs et coach.</span>
+            </a>
+            <a class="menu-card span-4" href="#parcours">
+              <div class="panel">
+                <div class="stage stage--fade-br"><div class="at-corner" style="--ax:20px;--ay:20px" data-ui-still>
+                  <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                    <div class="ui-head"><div class="ui-title">Validations HITL</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>2 sur 3 actifs</div></div>
+                    <ul class="ui-toggles__list">
+                      <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Validation SHA-256 mail</span><span class="ui-tg__sub">Relecture obligatoire</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
+                      <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Invitations 72 h</span><span class="ui-tg__sub">Par agence uniquement</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
+                    </ul>
+                  </div>
+                </div></div>
+              </div>
+              <span class="t-card">4 écrans réels</span>
+              <span class="t-small muted">Débrief hors ligne, brouillon, coach et pilote.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#features">Fonctions</a></div>
+      <div class="nav__item"><a class="nav__link" href="#architecture">Architecture</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pilote">Pilote</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#pilote">Demander un pilote</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Ouvrir le menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. HERO (dealt: centred) -->
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="hero__c">
+          <a class="pill" href="#pilote"><span>Vague 6</span><span class="muted">PWA &amp; Web · 7 univers</span></a>
+          <h1 id="hero-h">Copilote pour agents immobiliers</h1>
+          <p class="hero__lead">PASS1 réunit briefing audio, prospection DPE-DVF, débrief hors ligne, livrables vendeurs et coach commercial, en complément de votre CRM.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#pilote">Demander un pilote<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="#workspace">Voir l’interface</a>
+          </div>
+        </div>
+        <div class="hero__window" data-fx="silk-folds" data-fx-seed="17" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#13261f","accent":"#6c8e63"}' data-fx-params='{"tone":1,"folds":0.55,"sheen":0.55,"speed":0.03,"calm":0.55,"calmX":0.5,"calmY":0.85}' data-ui-pause-host role="img" aria-label="Fenêtre PASS1 préparant un brouillon de relance vendeur avec deux sources vérifiées">
+          <div class="ui ly-piece p1-win" aria-hidden="true">
+            <div class="p1-win__bar">
+              <span class="p1-win__dots"><i></i><i></i><i></i></span>
+              <span><b>PASS1</b> · Aujourd’hui</span>
+              <span class="p1-win__sp"></span>
+              <span>Nantes · 3 priorités</span>
+            </div>
+            <div class="p1-win__body">
+              <div class="p1-inbox">
+                <div class="p1-inbox__q"><span>Chercher</span><span>⌘ K</span></div>
+                <div class="p1-inbox__item is-on"><i style="background:#86efc4">CD</i><b>Claire Deschamps</b><time>09:30</time><span>Estimation T4 · Procé</span></div>
+                <div class="p1-inbox__item"><i style="background:#d9e2cf">JM</i><b>Julien Marchand</b><time>18 j</time><span>Mandat simple actif</span></div>
+                <div class="p1-inbox__item"><i style="background:#f1d7a6">MC</i><b>Mon coach</b><time>Libre</time><span>Exclusivité vendeur</span></div>
+              </div>
+              <div class="p1-convo" data-ly-steps="900">
+                <div class="p1-msg p1-msg--me">Prépare la relance après l’estimation de Claire Deschamps, quartier Procé.</div>
+                <div class="p1-tool" data-step>Lecture de la fiche vendeur et des ventes DVF du secteur</div>
+                <div class="p1-msg p1-msg--bot" data-step>Brouillon prêt avec trois ventes comparables rue des Dervallières et une proposition de calendrier. Aucun envoi sans votre accord.<small>Brouillon · 2 sources</small></div>
+                <div class="p1-acts" data-step><span>Copier le texte</span><span>Ouvrir la fiche</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. WORKSPACE (#workspace — real PASS1 desktop capture) -->
+  <section class="section" id="workspace" aria-labelledby="workspace-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="workspace-h">Le poste de travail PASS1. <span class="muted">Priorités et briefing.</span></h2>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <p class="t-lead">Chaque matin, PASS1 ouvre sur votre briefing audio, trois priorités sourcées, vos relances datées et le bouton Parler à PASS1, en mode clair, sombre ou PWA.</p>
+          <p><a class="link" href="#univers">Explorer les 7 univers</a></p>
+        </div>
+      </div>
+
+      <div class="p1-shot-win fill">
+        <picture>
+          <source media="(max-width: 639px)" srcset="captures/pass1-accueil-sm.jpg">
+          <img src="captures/pass1-accueil-lg.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Capture réelle de l’écran Aujourd’hui de PASS1 avec les 7 univers à gauche, le briefing audio de Camille à Nantes et les actions prioritaires du matin">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 7 UNIVERS & 21 VUES (#univers — full product map + real light/dark mobile PWA captures) -->
+  <section class="section g2m" id="univers" aria-labelledby="univers-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <h2 id="univers-h">7 univers PASS1 et 21 vues</h2>
+        <ul class="rows p1-u-rows">
+          <li>
+            <span class="rows__name">Aujourd’hui</span>
+            <span class="rows__value">Ma journée · À valider · Veilles</span>
+            <p>Briefing audio, trois priorités sourcées et accords HITL.</p>
+          </li>
+          <li>
+            <span class="rows__name">Mon copilote</span>
+            <span class="rows__value">Chat · Assistants</span>
+            <p>Conversation écrite ou dictée, juriste et rédacteur spécialisés.</p>
+          </li>
+          <li>
+            <span class="rows__name">Prospection</span>
+            <span class="rows__value">DPE · DVF · Secteur</span>
+            <p>Radar d’opportunités locales et ventes réelles DVF du secteur.</p>
+          </li>
+          <li>
+            <span class="rows__name">Mes affaires</span>
+            <span class="rows__value">Clients · Débrief · Suivi</span>
+            <p>Relances datées, sortie de visite 30 s et suivi mandat → acte.</p>
+          </li>
+          <li>
+            <span class="rows__name">Documents</span>
+            <span class="rows__value">PDF · Annonce · Calculs</span>
+            <p>Dossier vendeur, plaquettes, notaire, prêt, rendement et SMS.</p>
+          </li>
+          <li>
+            <span class="rows__name">Mon coach</span>
+            <span class="rows__value">Simulations · FSRS · Équipe</span>
+            <p>Jeux de rôle notés sur 4 axes et argumentaires partagés.</p>
+          </li>
+          <li>
+            <span class="rows__name">Réglages</span>
+            <span class="rows__value">Profil · Pilote · Mail · RGPD</span>
+            <p>Mémoire bi-temporelle, bilan J7/J30, Gmail et Microsoft Entra ID.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="span-6 start-7">
+        <div class="p1-phone-wrap">
+          <div class="p1-phone-bezel">
+            <img src="captures/pass1-sombre-lg.jpg" width="375" height="812" loading="lazy" decoding="async" alt="Capture réelle de l’application mobile PWA PASS1 en mode sombre montrant le briefing audio et la barre terrain">
+          </div>
+          <div class="p1-phone-bezel p1-phone-bezel--alt">
+            <img src="captures/pass1-clair-lg.jpg" width="375" height="812" loading="lazy" decoding="async" alt="Capture réelle de l’application mobile PWA PASS1 en mode clair montrant les actions prioritaires et la barre terrain">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SPLIT-TEXT-LEFT (#terrain) -->
+  <section class="section" id="terrain" aria-labelledby="terrain-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="terrain-h">Documents immobiliers et débrief hors ligne</h2>
+          <p class="t-lead">PASS1 convertit vos mandats, diagnostics et tableaux dans un bac à sable isolé. Sur le terrain, vos notes restent dans l’onglet même sans réseau.</p>
+          <ul class="p1-plain-list">
+            <li>PDF, DOCX, PPTX, XLSX et Markdown convertis via markitdown.</li>
+            <li>98 ressources préchargées, aucune réponse API en cache.</li>
+            <li>Validation manuelle au retour du réseau, heure de Paris.</li>
+          </ul>
+          <p><a class="link" href="#architecture">Voir l’architecture PASS1</a></p>
+        </div>
+        <div class="frame frame--split frame--lit span-6 start-7" role="img" aria-label="Six fichiers immobiliers convertis en texte dans le bac à sable PASS1">
+          <div class="stage stage--fade-br">
+            <div class="at-corner wide" style="--ax:36px;--ay:44px;--w:620px" data-ui-loop>
+              <div class="ui ui-files" data-ui="files" data-reading="Conversion de {n} sur {total}">
+                <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>6 documents convertis</span></div>
+                <ul class="ui-files__grid">
+                  <li class="ui-file is-done">
+                    <span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
+                    <span class="ui-file__name">Mandat.pdf</span>
+                    <span class="ui-file__kind">PDF · Sandbox</span>
+                    <span class="ui-file__bar"><i></i></span>
+                    <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </li>
+                  <li class="ui-file is-done">
+                    <span class="ui-file__icon"><img data-icon="docx" src="assets/icons/docx.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
+                    <span class="ui-file__name">Visite.docx</span>
+                    <span class="ui-file__kind">Word · Texte</span>
+                    <span class="ui-file__bar"><i></i></span>
+                    <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </li>
+                  <li class="ui-file is-done">
+                    <span class="ui-file__icon"><img data-icon="xlsx" src="assets/icons/xlsx.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
+                    <span class="ui-file__name">DVF-Nantes.xlsx</span>
+                    <span class="ui-file__kind">Excel · Tableau</span>
+                    <span class="ui-file__bar"><i></i></span>
+                    <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </li>
+                  <li class="ui-file is-done">
+                    <span class="ui-file__icon"><img data-icon="pptx" src="assets/icons/pptx.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
+                    <span class="ui-file__name">Plaquette.pptx</span>
+                    <span class="ui-file__kind">PowerPoint</span>
+                    <span class="ui-file__bar"><i></i></span>
+                    <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </li>
+                  <li class="ui-file is-done">
+                    <span class="ui-file__icon"><img data-icon="pdf" src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
+                    <span class="ui-file__name">DPE-Proce.pdf</span>
+                    <span class="ui-file__kind">PDF · DPE</span>
+                    <span class="ui-file__bar"><i></i></span>
+                    <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </li>
+                  <li class="ui-file is-done">
+                    <span class="ui-file__icon"><img data-icon="md" src="assets/icons/md.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
+                    <span class="ui-file__name">Arguments.md</span>
+                    <span class="ui-file__kind">Markdown</span>
+                    <span class="ui-file__bar"><i></i></span>
+                    <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. STATEMENT MOMENT 1 (dealt: letters-assemble) -->
+  <section class="section" id="statement" data-moment="letters-assemble" data-moment-opts='{"spread": 0.9}' aria-labelledby="statement-h">
+    <div class="wrap">
+      <h2 id="statement-h" class="mo-la__type">PASS1 complète votre CRM</h2>
+      <p class="mo-la__sub">Conçu pour fonctionner aux côtés des logiciels du réseau : vos conseillers préparent leurs débriefs, leurs relances et leurs objections, avec validation humaine avant tout envoi.</p>
+      <div class="p1-stmt-facts">
+        <span><b>7</b> univers métier</span>
+        <span><b>21</b> vues spécialisées</span>
+        <span><b>5</b> calculateurs immobiliers</span>
+        <span><b>139</b> tests automatisés</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FEATURES-2X2 (.g2, 2 screens, fluted-glass card grounds) -->
+  <section class="section g2" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="features-h">4 fonctions PASS1 pour la transaction immobilière</h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open m-nolift span-6">
+            <h3>Chercher une fiche PASS1 avec ⌘ K</h3>
+            <p>Retrouvez un vendeur par nom, ville, téléphone ou e-mail depuis n’importe quelle vue.</p>
+            <div class="panel" data-fx="fluted-glass" data-fx-seed="21" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#13261f","accent":"#6c8e63"}' data-fx-params='{"speed":0,"ribWidth":32,"distortion":0.42,"calm":0.55,"calmY":0.85}'>
+              <div class="stage stage--fade-b">
+                <div class="at-rise fit" style="--fit-max:390px;--ax:max(24px, 50% - 195px);--ay:64px;--ay-sm:16px" data-ui-loop>
+                  <div class="ui ui-panel ui-search" data-ui="search">
+                    <div class="ui-search__field">
+                      <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                      <span class="ui-search__q"><span data-search-q>deschamps</span><i class="ui-search__caret"></i></span>
+                      <kbd class="ui-search__kbd">⌘K</kbd>
+                    </div>
+                    <div class="ui-search__group">Clients et dossiers</div>
+                    <ul class="ui-search__list" data-search-list>
+                      <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg></span><span class="ui-search__t">Claire <b>Deschamps</b></span><span class="ui-search__m">Procé</span></li>
+                      <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Dossier vendeur</span><span class="ui-search__m">PDF</span></li>
+                      <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-search__t">Relance 09:30</span><span class="ui-search__m">Agenda</span></li>
+                    </ul>
+                    <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--row card--open m-nolift span-6">
+            <h3>Annonce et livrables PASS1</h3>
+            <p>Mentions vérifiées, dossier vendeur PDF, plaquettes et 5 calculateurs (notaire, prêt, rendement).</p>
+            <div class="panel" data-fx="fluted-glass" data-fx-seed="34" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}' data-fx-params='{"speed":0,"ribWidth":32,"distortion":0.42,"calm":0.55,"calmY":0.85}'>
+              <div class="stage stage--fade-br">
+                <div class="at-corner to-edge" style="--ax:24px;--ay:28px" data-ui-still>
+                  <div class="ui ui-doc" data-ui="doc">
+                    <article class="ui-doc__page">
+                      <div class="ui-doc__label">Annonce · Procé</div>
+                      <div class="ui-doc__title">T4, 86 m², balcon</div>
+                      <div class="ui-doc__text">Séjour 32 m². <mark class="ui-doc__mark is-on">DPE classe C</mark>.</div>
+                      <div class="ui-doc__text">389 000 € <mark class="ui-doc__mark" data-kind="Vérifier" data-msg="Ajouter la date de référence énergie." data-where="Contrôle Loi Climat">charge vendeur</mark>, 18 lots.</div>
+                    </article>
+                    <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+                      <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>À relire</span></div>
+                      <div class="ui-doc__msg" data-doc-msg>Préciser l’année de référence énergie et Géorisques.</div>
+                      <div class="ui-doc__where" data-doc-where>Mentions obligatoires</div>
+                    </aside>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card card--row card--open m-nolift span-6">
+          <h3>Valider chaque envoi du copilote</h3>
+          <p>Les outils hôtes sont bloqués et tout envoi d’e-mail passe par une approbation SHA-256.</p>
+          <div class="panel" data-fx="fluted-glass" data-fx-seed="48" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-params='{"speed":0,"ribWidth":32,"distortion":0.42,"calm":0.55,"calmY":0.85}'>
+            <div class="stage stage--fade-b">
+              <div class="at-right to-edge" style="--ax:24px;--ay:24px" data-ui-still>
+                <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                  <div class="ui-head">
+                    <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                    <div class="ui-title">Garde-fous d’agence</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-tg-count>3 sur 4 actifs</div>
+                  </div>
+                  <ul class="ui-toggles__list">
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">Validation SHA-256</span><span class="ui-tg__sub">Contenu scellé avant envoi</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Validation SHA-256"><i></i></button>
+                    </li>
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">Invitation nominative</span><span class="ui-tg__sub">Jeton agence valable 72 h</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Invitation nominative"><i></i></button>
+                    </li>
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">Envoi automatique</span><span class="ui-tg__sub">Désactivé par défaut</span></span>
+                      <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Envoi automatique"><i></i></button>
+                    </li>
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">Quota agent 200 tours</span><span class="ui-tg__sub">Plafond journalier par compte</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Quota agent 200 tours"><i></i></button>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card--row card--open m-nolift span-6">
+          <h3>Débriefer une visite en 3 suites</h3>
+          <p>D’une prise de notes de sortie de visite, PASS1 prépare fiche, relance et exercice coach.</p>
+          <div class="panel">
+            <div class="dg" data-diagram data-dg-still><script type="application/json">{
+              "layout": "tree",
+              "ground": "none",
+              "alt": "Un débrief de visite se ramifie en compte rendu de fiche vendeur, brouillon de relance à relire et exercice coach ciblé.",
+              "root": {
+                "label": "Débrief visite",
+                "icon": "ui:mic",
+                "children": [
+                  { "label": "Fiche vendeur", "icon": "ui:file-text", "children": [{ "label": "Compte rendu lié", "done": true }] },
+                  { "label": "Relance datée", "icon": "ui:mail", "children": [{ "label": "Brouillon à relire", "done": true }] },
+                  { "label": "Mon coach", "icon": "ui:graduation-cap", "children": [{ "label": "Objection ciblée", "done": true }] }
+                ]
+              }
+            }</script></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. TABS-TOUR (#parcours — 4 real PASS1 screenshots) -->
+  <section class="section" id="parcours" aria-labelledby="parcours-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="parcours-h">4 écrans PASS1 de la visite au pilotage</h2>
+            <p>Captures réelles de la Vague 6 : débrief hors ligne, brouillon de relance, coach et bilan pilote.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Écrans réels PASS1">
+            <button class="tab" type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1 screen-1">Simuler</button>
+            <button class="tab" type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2 screen-2">Piloter</button>
+            <button class="tab" type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3 screen-3">Débriefer</button>
+            <button class="tab" type="button" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4 screen-4">Relancer</button>
+          </div>
+          <div class="p1-panel-copy" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+            <p>Mon coach note vos jeux de rôle écrits sur quatre axes et planifie vos révisions via Rust FSRS.</p>
+            <p><a class="link" href="#faq">Consulter les règles ALUR</a></p>
+          </div>
+          <div class="p1-panel-copy" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+            <p>Réglages Équipe suit l’activation, les cohortes J7 et J30, les débriefs, les mandats déclarés et Gmail / Entra ID.</p>
+            <p><a class="link" href="#pilote">Demander un pilote d’agence</a></p>
+          </div>
+          <div class="p1-panel-copy" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+            <p>Choisissez Débrief RDV complet ou Sortie de visite 30 s ; hors ligne, le brouillon reste dans l’onglet ouvert.</p>
+            <p><a class="link" href="#terrain">Voir le fonctionnement hors ligne</a></p>
+          </div>
+          <div class="p1-panel-copy" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+            <p>Chaque relance s’ouvre en brouillon modifiable et copiable, sans envoi ni rappel automatique.</p>
+            <p><a class="link" href="#workspace">Revenir à Ma journée</a></p>
+          </div>
+        </div>
+
+        <div class="frame frame--split frame--lit span-6 start-7">
+          <div class="p1-tab-stage" id="screen-1">
+            <div class="p1-tab-desk">
+              <picture>
+                <source media="(max-width: 639px)" srcset="captures/pass1-coach-sm.jpg">
+                <img src="captures/pass1-coach-lg.jpg" width="960" height="666" loading="lazy" decoding="async" alt="Capture réelle de Mon coach dans PASS1 affichant la note sur quatre critères, les points réussis et les axes à travailler">
+              </picture>
+            </div>
+          </div>
+
+          <div class="p1-tab-stage" id="screen-2" hidden>
+            <div class="p1-tab-desk">
+              <picture>
+                <source media="(max-width: 639px)" srcset="captures/pass1-pilote-sm.jpg">
+                <img src="captures/pass1-pilote-lg.jpg" width="960" height="666" loading="lazy" decoding="async" alt="Capture réelle du Bilan du pilote dans PASS1 Réglages Équipe avec activation, rétention J7 et J30 et indicateurs d’usage">
+              </picture>
+            </div>
+          </div>
+
+          <div class="p1-tab-stage" id="screen-3" hidden>
+            <div class="p1-tab-phone">
+              <picture>
+                <source media="(max-width: 639px)" srcset="captures/pass1-hors-ligne-sm.jpg">
+                <img src="captures/pass1-hors-ligne-lg.jpg" width="375" height="812" loading="lazy" decoding="async" alt="Capture réelle de l’écran Débrief de rendez-vous hors connexion de PASS1 avec choix Débrief RDV complet ou Sortie de visite 30 s">
+              </picture>
+            </div>
+          </div>
+
+          <div class="p1-tab-stage" id="screen-4" hidden>
+            <div class="p1-tab-phone">
+              <picture>
+                <source media="(max-width: 639px)" srcset="captures/pass1-brouillon-sm.jpg">
+                <img src="captures/pass1-brouillon-lg.jpg" width="375" height="812" loading="lazy" decoding="async" alt="Capture réelle d’un brouillon de relance vendeur modifiable dans PASS1 avec bouton Copier le texte et aucun envoi automatique">
+              </picture>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. ARCHITECTURE + MOMENT 2 line-carries-colour (ground-inverse) -->
+  <section class="section ground-inverse" id="architecture" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="architecture-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="architecture-h">Architecture PASS1 et 8 briques open source</h2>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <p class="t-lead">Un monolithe Python FastAPI et React 19 déployable sur PostgreSQL avec pgvector. Les dépendances open source sont inventoriées et cloisonnées par agence.</p>
+          <p><a class="link" href="https://github.com/craigbarns/PASS1" target="_blank" rel="noopener">Voir le dépôt GitHub craigbarns/PASS1</a></p>
+        </div>
+      </div>
+      <div class="p1-arch-frame fill">
+        <div class="dg" data-diagram data-dg-still><script type="application/json">{
+          "layout": "hub",
+          "size": "band",
+          "ground": "rings",
+          "alt": "PASS1 relie FastAPI, React 19, PostgreSQL pgvector, Rust FSRS, Mistral AI, Gmail, Microsoft Entra ID et Docker.",
+          "center": { "label": "PASS1", "icon": "ui:compass" },
+          "spokes": [
+            { "label": "FastAPI", "icon": "fastapi", "sub": "Python 3.12" },
+            { "label": "React 19", "icon": "react", "sub": "AG-UI SSE" },
+            { "label": "PostgreSQL", "icon": "postgres", "sub": "pgvector" },
+            { "label": "Rust FSRS", "icon": "rust", "sub": "Répétition" },
+            { "label": "Mistral AI", "icon": "mistral", "sub": "Routage UE" },
+            { "label": "Gmail", "icon": "gmail", "sub": "OAuth Fernet" },
+            { "label": "Microsoft", "icon": "logos:microsoft-icon", "sub": "Entra ID" },
+            { "label": "Docker", "icon": "docker", "sub": "Monolithe" }
+          ]
+        }</script></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ (open answers, base ground — before #pilote so #faq is calm and not closing section) -->
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Questions fréquentes</h2>
+          <p>Périmètre technique, cloisonnement des agences et limites actuelles de la Vague 6.</p>
+        </div>
+        <div class="span-6 start-7">
+          <div class="faq">
+            <div class="faq__item">
+              <h3>PASS1 remplace-t-il le CRM ?</h3>
+              <p>Non. PASS1 complète votre CRM ; toute synchronisation réseau se vérifie à part.</p>
+            </div>
+            <div class="faq__item">
+              <h3>PASS1 envoie-t-il des messages seul ?</h3>
+              <p>Jamais. Les relances restent en brouillon et tout envoi mail exige une validation SHA-256.</p>
+            </div>
+            <div class="faq__item">
+              <h3>Le débrief PASS1 marche-t-il hors ligne ?</h3>
+              <p>Oui pour vos notes écrites dans l’onglet ouvert jusqu’à validation au retour du réseau.</p>
+            </div>
+            <div class="faq__item">
+              <h3>Le coach PASS1 crédite-t-il des heures ALUR ?</h3>
+              <p>Non en bêta privée : la reconnaissance réglementaire reste à valider par l’organisme.</p>
+            </div>
+            <div class="faq__item">
+              <h3>Comment PASS1 isole-t-il chaque agence ?</h3>
+              <p>Cloisonnement agence et conseiller sur PostgreSQL, invitations 72 h et chiffrement Fernet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. PILOTE + BOOKING FORM + REAL PASS1 PILOT DASHBOARD CARD (base ground, g2m on phone) -->
+  <section class="section g2m" id="pilote" aria-labelledby="pilote-h">
+    <div class="wrap grid">
+      <div class="span-5">
+        <h2 id="pilote-h">Ouvrir un pilote PASS1 de 10 à 50 conseillers</h2>
+        <p class="t-lead mt-4">La Vague 6 démarre par une démonstration locale de cinq minutes sur données fictives, sans toucher à votre CRM.</p>
+        <div class="p1-pilot-box">
+          <div class="ui ui-panel p1-pilot-ui" role="img" aria-label="Aperçu du tableau Bilan du pilote dans PASS1 Réglages Équipe">
+            <div class="p1-pilot-ui__head">
+              <div class="ui-title">Bilan du pilote · Réglages Équipe</div>
+              <span class="ui-chip ui-chip--plain">Fenêtre 7 / 30 j</span>
+            </div>
+            <div class="p1-pilot-ui__grid" aria-hidden="true">
+              <div class="p1-pilot-ui__cell"><span>Activation agence</span><strong>Débriefs et relances</strong></div>
+              <div class="p1-pilot-ui__cell"><span>Rétention cohortes</span><strong>J7 et J30 Paris</strong></div>
+              <div class="p1-pilot-ui__cell"><span>Conversion déclarée</span><strong>Estimation → mandat</strong></div>
+              <div class="p1-pilot-ui__cell"><span>Accès contrôlés</span><strong>Invitations 72 h</strong></div>
+            </div>
+            <ul class="p1-pilot-ui__steps" aria-hidden="true">
+              <li><span>01 · Démonstration locale</span><strong>5 min · Nantes</strong></li>
+              <li><span>02 · Ouverture agence</span><strong>10 à 50 conseillers</strong></li>
+              <li><span>03 · Suivi d’usage</span><strong>Cohortes J7 et J30</strong></li>
+            </ul>
+            <div class="p1-pilot-ui__foot">Hors périmètre bêta : crédit ALUR automatique et voix temps réel Phase 2.</div>
+          </div>
+        </div>
+      </div>
+      <div class="span-6 start-7">
+        <form class="form" action="mailto:pilote@pass1.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Votre demande de pilote est enregistrée." novalidate>
+          <div class="field">
+            <label for="f-name">Nom complet</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden>Indiquez votre prénom et votre nom.</p>
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail professionnel</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Saisissez une adresse e-mail professionnelle contenant un @.</p>
+          </div>
+          <div class="field">
+            <label for="f-agency">Réseau ou agence</label>
+            <input id="f-agency" name="agency" type="text" autocomplete="organization" required aria-describedby="f-agency-err">
+            <p class="field__error" id="f-agency-err" hidden>Indiquez le nom de votre agence ou de votre réseau.</p>
+          </div>
+          <div class="field">
+            <label for="f-size">Nombre de conseillers envisagé</label>
+            <input id="f-size" name="size" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="f-size-err">
+            <p class="field__error" id="f-size-err" hidden>Indiquez un effectif en chiffres, entre 10 et 50 conseillers.</p>
+          </div>
+          <div class="field field--full">
+            <label for="f-mail">Messagerie d’agence envisagée</label>
+            <select id="f-mail" name="mail">
+              <option value="sans">Sans connecteur au démarrage</option>
+              <option value="gmail">Gmail / Google Workspace</option>
+              <option value="microsoft">Microsoft 365 / Entra ID</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="f-context">CRM actuel et priorités du pilote (optionnel)</label>
+            <textarea id="f-context" name="context" rows="4"></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">Demander un pilote</button>
+          </div>
+          <p class="form__status" role="status" data-form-status></p>
+          <p class="t-small">Séance de démonstration locale en cinq minutes sur données fictives, sans envoi réel.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 10. FOOTER.CLOSING (dealt: close-type + footer-columns) -->
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Tester PASS1 avec votre équipe</h2>
+        <p>Démonstration locale en cinq minutes et pilote privé de 10 à 50 conseillers.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#pilote">Demander un pilote<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">
+            <svg class="p1-logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0B1714"/><circle cx="32" cy="32" r="17" fill="none" stroke="#34D399" stroke-width="3.5"/><path d="M39.5 24.5 35 35l-10.5 4.5L29 29z" fill="#34D399"/></svg>
+            PASS1
+          </a>
+          <p class="footer__lede">Copilote immobilier édité par PASS FORMATION.</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Produit</h3>
+          <ul>
+            <li><a href="#workspace">Poste de travail</a></li>
+            <li><a href="#univers">7 univers</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Fonctions</h3>
+          <ul>
+            <li><a href="#features">4 fonctions</a></li>
+            <li><a href="#parcours">4 écrans réels</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Architecture</h3>
+          <ul>
+            <li><a href="#architecture">Socle technique</a></li>
+            <li><a href="https://github.com/craigbarns/PASS1" target="_blank" rel="noopener">GitHub PASS1</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Pilote</h3>
+          <ul>
+            <li><a href="#pilote">Ouvrir un pilote</a></li>
+            <li><a href="#faq">Questions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span><span>&copy; 2026 PASS FORMATION</span><a href="privacy.html">Confidentialité</a><a href="terms.html">Conditions</a></span>
+        <div class="socials"></div>
+        <span class="credits">Noms et logos : marques de leurs propriétaires.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Action rapide">
+  <a class="btn btn--primary" href="#pilote">Demander un pilote</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script>
+(() => {
+  const links = [...document.querySelectorAll('header.nav .nav__links > .nav__item > .nav__link[href^="#"]')];
+  const pairs = links.map(a => [a, document.querySelector(a.getAttribute('href'))]).filter(([, s]) => s);
+  if (!pairs.length) return;
+  const setActive = () => {
+    const mid = window.scrollY + window.innerHeight * 0.35;
+    let cur = null;
+    for (const [a, s] of pairs) { if (s.offsetTop <= mid) cur = a; }
+    for (const [a] of pairs) {
+      if (a === cur) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
+  };
+  setActive();
+  window.addEventListener('scroll', setActive, { passive: true });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# OS & local tooling
+.DS_Store
+**/.DS_Store
+.taste-skill/
+shots/
+
+# Unused kit sample media and demo showcases
+assets/photos/
+assets/objects/
+assets/scenes/
+assets/icons/demo/
+assets/icons/demo.html
+assets/layout/img/
+assets/moments/_demo/
+assets/starter.html

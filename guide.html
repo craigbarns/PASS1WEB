@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="fr" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notice d’utilisation : PASS1</title>
+<meta name="description" content="Guide complet pas à pas pour utiliser PASS1 : démarrage, 7 univers, débrief hors ligne, relances, prospection DPE-DVF, livrables, coach et pilotage d’agence.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f4">
+<link rel="canonical" href="https://pass1.fr/guide.html">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400..700&family=Chivo+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #f6f7f4; --p-surface: #e8ede9; --p-ink: #13261f; --p-muted: #4b5b55;
+  --p-accent: #0f5d4e; --p-accent-ink: #f6f7f4; --p-action: #0f5d4e; --p-action-ink: #f6f7f4;
+  --p-inv-bg: #13261f; --p-inv-surface: #20322b; --p-inv-ink: #f6f7f4; --p-inv-muted: #98a19b;
+  --p-inv-accent: #f6f7f4; --p-inv-accent-ink: #13261f; --p-inv-action: #f6f7f4; --p-inv-action-ink: #13261f;
+  --font-display: "Chivo", system-ui, sans-serif;
+  --font-text: "Chivo", system-ui, sans-serif;
+  --font-mono: "Chivo Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.96;
+}
+.p1-logo { width: 24px; height: 24px; flex: none; display: block; border-radius: 6px; }
+main.guide-page { padding: calc(var(--nav) + var(--s-7)) 0 var(--s-9); }
+.guide-hero { display: grid; gap: var(--s-4); padding-bottom: var(--s-7); border-bottom: 1px solid var(--line); }
+.guide-hero h1 { font-size: clamp(34px, 3vw + 20px, 54px); line-height: 1.06; max-width: 22ch; }
+.guide-hero__lead { font-size: var(--t-lead); line-height: 1.5; max-width: 60ch; color: var(--ink); }
+.guide-hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); font-size: var(--t-small); color: var(--muted); }
+.guide-hero__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-2); }
+.guide-hero__actions .btn--secondary { background: transparent; border: 1.5px solid color-mix(in oklab, var(--ink) 50%, transparent); color: var(--ink); }
+.guide-hero__actions .btn--secondary:hover { background: var(--surface); border-color: var(--ink); }
+
+.guide-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--s-8); align-items: start; margin-top: var(--s-7); }
+.guide-toc { position: sticky; top: calc(var(--nav) + var(--s-5)); display: grid; gap: var(--s-2); padding-right: var(--s-4); border-right: 1px solid var(--line); }
+.guide-toc__title { font-size: var(--t-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: var(--s-2); }
+.guide-toc a { font-size: var(--t-small); line-height: 1.4; padding: 6px 0; color: var(--muted); transition: color var(--dur) var(--ease); }
+.guide-toc a:hover, .guide-toc a:focus-visible { color: var(--accent); }
+
+.guide-body { display: grid; gap: var(--s-8); min-width: 0; max-width: 78ch; }
+.guide-sec { display: grid; gap: var(--s-4); scroll-margin-top: calc(var(--nav) + var(--s-5)); padding-top: var(--s-6); border-top: 1px solid var(--line); }
+.guide-sec:first-child { padding-top: 0; border-top: 0; }
+.guide-sec__kicker { font: 500 var(--t-label)/1.3 var(--font-mono); color: var(--accent); }
+.guide-sec h2 { font-size: clamp(26px, 1.5vw + 20px, 34px); line-height: 1.15; }
+.guide-sec h3 { font-size: 19px; font-weight: 600; line-height: 1.3; margin-top: var(--s-2); }
+.guide-sec p { color: var(--ink); line-height: 1.6; }
+
+.guide-steps { counter-reset: step; display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.guide-steps > li {
+  counter-increment: step; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: var(--s-3);
+  align-items: start; padding: var(--s-4); border-radius: var(--r-md); background: var(--surface);
+}
+.guide-steps > li::before {
+  content: counter(step); width: 28px; height: 28px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink); font: 600 13px/1 var(--font-mono);
+  display: grid; place-items: center; margin-top: 1px;
+}
+.guide-steps strong { display: block; font-weight: 600; margin-bottom: 2px; color: var(--ink); }
+
+.guide-list { display: grid; gap: var(--s-2); padding-left: 1.2em; list-style: disc; }
+.guide-list li { line-height: 1.55; color: var(--ink); }
+
+.guide-callout {
+  padding: var(--s-4) var(--s-5); border-radius: var(--r-md); border-left: 3px solid var(--accent);
+  background: var(--surface); display: grid; gap: var(--s-1);
+}
+.guide-callout--warn { border-left-color: #8a4b08; background: #f4efe6; }
+.guide-callout strong { font-weight: 600; color: var(--ink); }
+.guide-callout p { font-size: var(--t-small); line-height: 1.55; color: var(--ink); }
+
+.guide-table-wrap { overflow-x: auto; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: #ffffff; }
+.guide-table { width: 100%; border-collapse: collapse; font-size: var(--t-small); text-align: left; }
+.guide-table th, .guide-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.guide-table tr:last-child td { border-bottom: 0; }
+.guide-table th { font-weight: 600; background: var(--surface); color: var(--ink); white-space: nowrap; }
+.guide-table td strong { font-weight: 600; color: var(--ink); }
+
+.guide-shot {
+  margin: var(--s-2) 0 0; border-radius: var(--r-md); overflow: hidden;
+  border: 1px solid var(--line-strong); background: #0d1d18;
+}
+.guide-shot img { width: 100%; height: auto; display: block; }
+.guide-shot--pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); padding: var(--s-5); background: var(--surface); border-color: var(--line); }
+.guide-shot--pair img { max-width: 240px; margin-inline: auto; border-radius: 18px; border: 4px solid #0b1714; }
+
+.guide-kbd {
+  display: inline-block; padding: 2px 7px; border-radius: 5px; border: 1px solid var(--line-strong);
+  background: #ffffff; font: 500 12.5px/1.3 var(--font-mono); color: var(--ink); white-space: nowrap;
+}
+
+.guide-footer { margin-top: var(--s-9); padding: var(--s-6) 0; border-top: 1px solid var(--line); font-size: var(--t-small); color: var(--muted); }
+.guide-footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4); align-items: center; }
+.guide-footer__links { display: flex; flex-wrap: wrap; gap: var(--s-4); }
+.guide-footer__links a:hover { color: var(--accent); }
+
+@media (max-width: 960px) {
+  .guide-layout { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .guide-toc { position: static; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 var(--s-4); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+  .guide-toc__title { width: 100%; margin-bottom: 0; }
+}
+@media (max-width: 639px) {
+  .guide-shot--pair { grid-template-columns: minmax(0, 1fr); padding: var(--s-4); }
+}
+@media print {
+  header.nav, .guide-toc, .guide-hero__actions, .guide-footer { display: none !important; }
+  main.guide-page { padding-top: 0; }
+  .guide-layout { display: block; margin-top: 24px; }
+  .guide-sec { break-inside: avoid; }
+  body { background: #ffffff; color: #111111; }
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Aller au contenu</a>
+    <a class="nav__logo" href="index.html">
+      <svg class="p1-logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0B1714"/><circle cx="32" cy="32" r="17" fill="none" stroke="#34D399" stroke-width="3.5"/><path d="M39.5 24.5 35 35l-10.5 4.5L29 29z" fill="#34D399"/></svg>
+      PASS1
+    </a>
+    <div class="nav__actions">
+      <a class="link" href="index.html">Retour au site PASS1</a>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="guide-page">
+  <div class="wrap">
+    <div class="guide-hero">
+      <div class="guide-hero__meta">
+        <span>Notice d’utilisation · Vague 6 (bêta privée)</span>
+        <span>·</span>
+        <span>PASS FORMATION · pass1.fr</span>
+      </div>
+      <h1>Guide d’utilisation de PASS1</h1>
+      <p class="guide-hero__lead">Mode d’emploi complet pour les conseillers immobiliers et responsables d’agence : premier accès, navigation dans les 7 univers, débrief hors ligne, relances, prospection DPE-DVF, livrables, entraînement commercial et pilotage d’équipe.</p>
+      <div class="guide-hero__actions">
+        <button class="btn btn--primary" type="button" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+        <a class="btn btn--secondary" href="index.html#pilote">Demander un pilote</a>
+      </div>
+    </div>
+
+    <div class="guide-layout">
+      <nav class="guide-toc" aria-label="Sommaire de la notice">
+        <div class="guide-toc__title">Sommaire</div>
+        <a href="#demarrage">1. Démarrage &amp; installation</a>
+        <a href="#navigation">2. Les 7 univers et 21 vues</a>
+        <a href="#journee">3. Ma journée &amp; priorités</a>
+        <a href="#debrief">4. Débrief &amp; mode hors ligne</a>
+        <a href="#relances">5. Relances, prospection &amp; livrables</a>
+        <a href="#coach">6. Mon coach &amp; révisions</a>
+        <a href="#equipe">7. Messagerie &amp; pilotage agence</a>
+        <a href="#securite">8. Raccourcis, sécurité &amp; limites</a>
+      </nav>
+
+      <div class="guide-body">
+        <!-- 1. DÉMARRAGE -->
+        <section class="guide-sec" id="demarrage">
+          <span class="guide-sec__kicker">01 · PREMIER ACCÈS</span>
+          <h2>Créer son accès et installer PASS1</h2>
+          <p>PASS1 fonctionne en complément de votre CRM immobilier : vous conservez vos outils réseau habituels et utilisez PASS1 pour préparer vos visites, relances, livrables et entraînements.</p>
+
+          <ol class="guide-steps">
+            <li>
+              <div>
+                <strong>Rejoindre votre agence sur invitation</strong>
+                Ouvrez le lien d’invitation transmis par votre direction (<span class="guide-kbd">https://pass1.fr/#invite=…</span>). Chaque jeton est valable <strong>72 heures</strong> par défaut et vous rattache automatiquement à l’espace cloisonné de votre agence.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Compléter l’assistant d’accueil (≈ 3 minutes)</strong>
+                Renseignez les 5 étapes proposées une seule fois (modifiables ensuite dans <em>Réglages → Mon profil &amp; style</em>) : <em>Votre activité</em> (mandataire, conseiller ou directeur, années d’expérience), <em>Votre secteur</em> (ville / zone), <em>Vos objectifs</em> (mandats, exclusivités, administratif, relances, révisions ALUR), <em>Votre style</em> (point prioritaire, ton, signature) et <em>Votre fichier</em> (outils actuels et import CSV facultatif).
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Installer l’application sur téléphone ou ordinateur (PWA)</strong>
+                Cliquez sur <strong>Installer l’application</strong> en bas de la barre latérale (ou « Ajouter à l’écran d’accueil » sur iOS/Android). L’icône lune/soleil en haut à droite bascule entre le mode clair et le mode sombre.
+              </div>
+            </li>
+          </ol>
+
+          <div class="guide-callout">
+            <strong>Première connexion requise avant le terrain</strong>
+            <p>Ouvrez PASS1 une première fois avec du réseau afin que le navigateur précharge les 98 ressources statiques de l’interface. Vous pourrez ensuite saisir un débrief même sans connexion.</p>
+          </div>
+        </section>
+
+        <!-- 2. NAVIGATION -->
+        <section class="guide-sec" id="navigation">
+          <span class="guide-sec__kicker">02 · REPERAGE</span>
+          <h2>Les 7 univers et leurs 21 vues</h2>
+          <p>La barre latérale regroupe toute l’application en 7 univers. Chaque univers mémorise votre dernier sous-onglet consulté (sauf <em>Aujourd’hui</em> et <em>Mon copilote</em> qui reviennent toujours à leur écran principal). Sur mobile, la barre inférieure donne accès en un geste à <strong>Aujourd’hui</strong>, <strong>Affaires</strong>, le micro central <strong>Parler</strong>, <strong>Prospection</strong> et <strong>Copilote</strong>.</p>
+
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Univers</th>
+                  <th>Vues incluses</th>
+                  <th>Usage au quotidien</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Aujourd’hui</strong></td>
+                  <td>Ma journée · À valider · Veilles automatiques</td>
+                  <td>Briefing audio matinal, 3 priorités max, approbations HITL en attente, veilles de fond.</td>
+                </tr>
+                <tr>
+                  <td><strong>Mon copilote</strong></td>
+                  <td>Conversation · Assistants spécialisés</td>
+                  <td>Dialogue écrit ou dicté (<em>Parler à PASS1</em>) et assistants dédiés (juriste, rédacteur…).</td>
+                </tr>
+                <tr>
+                  <td><strong>Prospection</strong></td>
+                  <td>Opportunités · Prix de mon secteur</td>
+                  <td>Radar d’opportunités DPE · DVF et consultation des ventes immobilières réelles du secteur.</td>
+                </tr>
+                <tr>
+                  <td><strong>Mes affaires</strong></td>
+                  <td>Clients &amp; relances · Débrief de RDV · Affaires en cours</td>
+                  <td>Fichier vendeurs/acquéreurs, agenda de relances, débrief complet ou 30 s, suivi mandat → acte.</td>
+                </tr>
+                <tr>
+                  <td><strong>Documents</strong></td>
+                  <td>Dossier vendeur · Annonce · Présentations &amp; plaquettes · Calculs &amp; messages</td>
+                  <td>Génération PDF/slides, relecture des mentions obligatoires, 5 calculateurs (notaire, prêt, net vendeur, rendement, rétroplanning) et studio SMS/e-mail.</td>
+                </tr>
+                <tr>
+                  <td><strong>Mon coach</strong></td>
+                  <td>Entraînement oral · Modules et révisions · Argumentaires d’équipe</td>
+                  <td>Simulations écrites notées sur 4 axes, révisions espacées Rust FSRS, argumentaires partagés.</td>
+                </tr>
+                <tr>
+                  <td><strong>Réglages</strong></td>
+                  <td>Mon profil &amp; style · Équipe · Messagerie · Confidentialité</td>
+                  <td>Mémoire bi-temporelle, invitations &amp; bilan pilote, connecteurs Gmail/Microsoft Entra ID, RGPD.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Retrouver instantanément un client ou un écran</h3>
+          <p>Appuyez sur <span class="guide-kbd">⌘ K</span> (Mac) ou <span class="guide-kbd">Ctrl K</span> (Windows/Linux), ou cliquez sur la barre de recherche en haut à droite, puis tapez un <strong>nom, une ville, un numéro de téléphone, une adresse e-mail ou le nom d’une vue</strong>.</p>
+
+          <figure class="guide-shot">
+            <img src="captures/pass1-accueil-lg.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Écran Aujourd’hui de PASS1 avec les 7 univers dans la colonne de gauche, la recherche ⌘ K en haut à droite et les priorités du matin">
+          </figure>
+        </section>
+
+        <!-- 3. MA JOURNÉE -->
+        <section class="guide-sec" id="journee">
+          <span class="guide-sec__kicker">03 · RITUEL MATINAL</span>
+          <h2>Utiliser Ma journée et les priorités</h2>
+          <p>À l’ouverture, <strong>Aujourd’hui → Ma journée</strong> synthétise votre journée sans vous noyer sous les notifications :</p>
+          <ul class="guide-list">
+            <li><strong>Écouter mon briefing :</strong> lance la lecture vocale de vos priorités du matin (vous pouvez aussi cliquer sur <em>Demander au copilote</em> pour poser une question libre).</li>
+            <li><strong>Par où commencer (3 suggestions maximum) :</strong> PASS1 affiche au plus trois actions classées par urgence (les échéances d’agenda priment sur les pistes et sur l’entraînement), avec leur source (agenda, fiche inactive depuis 14 jours, mandat simple actif, objectif déclaré).</li>
+            <li><strong>Lire la réserve hors PASS1 :</strong> lorsqu’un mandat n’a aucun échange enregistré dans PASS1 depuis 14 jours, l’interface vous rappelle de vérifier vos échanges éventuels dans votre CRM ou votre téléphone avant de relancer.</li>
+            <li><strong>Boutons d’action directe :</strong> <em>Préparer la relance</em> ouvre un brouillon modifiable, <em>Rappeler demain</em> décale l’échéance, <em>Fait</em> enregistre votre déclaration de réalisation et <em>Voir la fiche</em> ouvre directement le dossier client.</li>
+            <li><strong>Onglet À valider :</strong> regroupe toutes les actions sensibles demandées au copilote (notamment un envoi d’e-mail) qui attendent votre approbation explicite avant exécution.</li>
+          </ul>
+        </section>
+
+        <!-- 4. DÉBRIEF & HORS LIGNE -->
+        <section class="guide-sec" id="debrief">
+          <span class="guide-sec__kicker">04 · SUR LE TERRAIN</span>
+          <h2>Débriefer un rendez-vous (en ligne ou hors connexion)</h2>
+          <p>Dès la sortie d’une estimation ou d’une visite, ouvrez <strong>Mes affaires → Débrief de RDV</strong> (ou cliquez sur le raccourci <em>Débriefer</em> depuis l’accueil).</p>
+
+          <ol class="guide-steps">
+            <li>
+              <div>
+                <strong>Choisir le format adapté</strong>
+                Sélectionnez <strong>Débrief RDV complet</strong> pour un compte rendu détaillé ou <strong>Sortie de visite 30 s</strong> pour une prise de notes rapide entre deux rendez-vous.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Dicter ou saisir vos notes</strong>
+                Rédigez librement ou utilisez la dictée micro. Sélectionnez une fiche existante dans le menu déroulant, ou laissez <em>Nouveau client ou détection automatique</em>.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Traiter le débrief et relire les 3 suites générées</strong>
+                Cliquez sur <strong>Traiter mon débrief</strong>. PASS1 prépare trois éléments reliés : la mise à jour de la <strong>fiche vendeur</strong>, un <strong>brouillon de relance daté</strong> à relire et un <strong>exercice Mon coach</strong> ciblé si une objection a été relevée.
+              </div>
+            </li>
+          </ol>
+
+          <div class="guide-callout guide-callout--warn">
+            <strong>Règles importantes en mode hors connexion</strong>
+            <p>Si le réseau coupe, un bandeau « Hors connexion » apparaît. Vos notes écrites restent sauvegardées dans l’onglet ouvert même après un rechargement de la page, et <strong>aucun envoi automatique</strong> n’est déclenché au retour du signal. <strong>Gardez l’onglet ouvert</strong> jusqu’à votre reconnexion et votre validation manuelle : fermer l’onglet ou vous déconnecter efface le brouillon local (l’audio brut n’est pas stocké hors ligne).</p>
+          </div>
+
+          <figure class="guide-shot guide-shot--pair">
+            <img src="captures/pass1-hors-ligne-lg.jpg" width="375" height="812" loading="lazy" decoding="async" alt="Écran mobile PASS1 Débrief de rendez-vous hors connexion avec brouillon conservé dans l’onglet">
+            <img src="captures/pass1-brouillon-lg.jpg" width="375" height="812" loading="lazy" decoding="async" alt="Fenêtre mobile de brouillon de relance vendeur modifiable avec bouton Copier le texte">
+          </figure>
+        </section>
+
+        <!-- 5. RELANCES, PROSPECTION & LIVRABLES -->
+        <section class="guide-sec" id="relances">
+          <span class="guide-sec__kicker">05 · VENTE &amp; DOCUMENTS</span>
+          <h2>Relancer, prospecter et produire vos livrables</h2>
+
+          <h3>Mes relances &amp; fiches clients (<em>Mes affaires → Clients &amp; relances</em>)</h3>
+          <p>Les retards s’affichent en tête de la journée en cours, calés sur le fuseau <strong>Europe/Paris</strong>. Sélectionnez une date pour planifier, reporter ou marquer une relance comme réalisée. Cliquer sur <strong>Préparer la relance</strong> ouvre toujours un brouillon modifiable avec le bouton <strong>Copier le texte</strong> : vous choisissez librement votre canal (SMS, e-mail, téléphone) et aucun message ne part seul.</p>
+
+          <h3>Prospection DPE · DVF (<em>Prospection</em>)</h3>
+          <ul class="guide-list">
+            <li><strong>Opportunités :</strong> entrez une commune ou un code postal pour lancer le radar d’opportunités locales (signaux DPE, prix médian au m² et radiographie d’adresse).</li>
+            <li><strong>Prix de mon secteur :</strong> consultez les ventes réelles issues des données DVF pour étayer vos estimations et vos rendez-vous vendeurs.</li>
+          </ul>
+
+          <h3>Documents, annonces et 5 calculateurs (<em>Documents</em>)</h3>
+          <ul class="guide-list">
+            <li><strong>Dossier vendeur &amp; Présentations :</strong> générez un dossier vendeur PDF ou des plaquettes/slides professionnelles reliées à une fiche client.</li>
+            <li><strong>Annonce :</strong> collez ou rédigez votre annonce ; PASS1 signale les mentions obligatoires à vérifier avant diffusion (DPE, année de référence énergie, Géorisques, copropriété).</li>
+            <li><strong>Calculs &amp; messages :</strong> accédez à 5 calculateurs immédiats (<em>frais de notaire</em>, <em>prêt immobilier</em>, <em>net vendeur</em>, <em>rendement locatif</em>, <em>rétroplanning</em>) et au studio de messages rapides copiables.</li>
+            <li><strong>Lecture documentaire isolée :</strong> importez vos fichiers <strong>PDF, DOCX, PPTX, XLSX ou Markdown</strong> ; ils sont convertis en texte dans un bac à sable isolé (<code>markitdown</code>) avant analyse par le copilote.</li>
+          </ul>
+        </section>
+
+        <!-- 6. MON COACH -->
+        <section class="guide-sec" id="coach">
+          <span class="guide-sec__kicker">06 · ENTRAÎNEMENT</span>
+          <h2>S’entraîner avec Mon coach</h2>
+          <p>Ouvrez <strong>Mon coach → Entraînement oral</strong> (ou cliquez sur <em>M’entraîner</em> depuis une suggestion du briefing).</p>
+
+          <ol class="guide-steps">
+            <li>
+              <div>
+                <strong>Choisir un scénario commercial</strong>
+                Lancez une mise en situation (ex. <em>Obtenir l’exclusivité</em>, défendre les honoraires, traiter une objection prix) au niveau adapté à votre profil.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Répondre par écrit puis demander l’évaluation</strong>
+                Échangez avec le client simulé, puis cliquez sur <strong>Terminer et voir ma note</strong> une fois le tour terminé.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Exploiter le débrief et passer à l’action</strong>
+                Consultez votre score détaillé sur <strong>4 critères</strong> (<em>Écoute et reformulation</em>, <em>Rareté et cohérence du prix</em>, <em>Engagements et sortie rassurante</em>, <em>Demande d’engagement</em>), les rubriques <em>Ce qui a marché</em> / <em>À travailler</em>, puis enchaînez si besoin sur <strong>Préparer la relance</strong> ou <strong>Mettre à jour la fiche</strong>.
+              </div>
+            </li>
+          </ol>
+
+          <p>Complétez avec <strong>Modules et révisions</strong> (répétition espacée Rust FSRS qui planifie automatiquement vos rappels théoriques) et <strong>Argumentaires d’équipe</strong> (trames validées partagées au sein de l’agence).</p>
+
+          <div class="guide-callout guide-callout--warn">
+            <strong>Limites actuelles en bêta privée (Vague 6)</strong>
+            <p>Les simulations sont <strong>écrites</strong> en Phase 1 (la simulation vocale temps réel via <code>pipecat</code> est prévue en Phase 2). Les scores d’exercices et quiz <strong>ne créditent aucune heure réglementaire ALUR</strong> tant que le parcours n’est pas formellement validé par l’organisme de formation.</p>
+          </div>
+
+          <figure class="guide-shot">
+            <img src="captures/pass1-coach-lg.jpg" width="960" height="666" loading="lazy" decoding="async" alt="Écran Mon coach dans PASS1 montrant l’évaluation sur quatre critères, les points forts et les axes à travailler">
+          </figure>
+        </section>
+
+        <!-- 7. MESSAGERIE & PILOTAGE -->
+        <section class="guide-sec" id="equipe">
+          <span class="guide-sec__kicker">07 · AGENCE &amp; DIRECTION</span>
+          <h2>Connecter la messagerie et piloter l’équipe</h2>
+
+          <h3>Connecteurs e-mail (<em>Réglages → Messagerie</em>)</h3>
+          <p>Connectez facultativement <strong>Gmail / Google Workspace</strong> ou <strong>Microsoft 365 / Entra ID</strong>. PASS1 lit vos fils pour préparer des brouillons contextualisés. Les jetons OAuth sont chiffrés au repos par clé Fernet, et toute demande d’envoi via l’outil <code>mail_send</code> génère une approbation scellée en <strong>SHA-256</strong> dans <em>Aujourd’hui → À valider</em> : rien n’est expédié sans votre feu vert explicite.</p>
+
+          <h3>Invitations et Bilan du pilote (<em>Réglages → Équipe</em>)</h3>
+          <ul class="guide-list">
+            <li><strong>Inviter des collaborateurs :</strong> la direction peut inviter direction, managers et conseillers ; un manager peut inviter un conseiller. Chaque invitation expire au bout de 72 h.</li>
+            <li><strong>Lire le Bilan du pilote :</strong> suivez sur <strong>7 ou 30 jours glissants</strong> l’activation, la rétention exacte à <strong>J7 et J30</strong> (jour civil heure de Paris), les débriefs, les relances réalisées, les mandats déclarés, les estimations converties et les retours anonymisés par écran.</li>
+            <li><strong>Vérifier Méthode et limites :</strong> cliquez sur ce volet dans le bilan pour consulter les définitions exactes des indicateurs (les cohortes trop récentes apparaissent « en attente » et les résultats commerciaux reposent sur les déclarations des conseillers).</li>
+          </ul>
+
+          <figure class="guide-shot">
+            <img src="captures/pass1-pilote-lg.jpg" width="960" height="666" loading="lazy" decoding="async" alt="Écran Réglages Équipe de PASS1 affichant le Bilan du pilote avec activation, rétention J7 et J30 et indicateurs d’activité">
+          </figure>
+        </section>
+
+        <!-- 8. RACCOURCIS, SÉCURITÉ & DÉPANNAGE -->
+        <section class="guide-sec" id="securite">
+          <span class="guide-sec__kicker">08 · REPÈRES PRATIQUES</span>
+          <h2>Raccourcis, sécurité et dépannage rapide</h2>
+
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Action ou situation</th>
+                  <th>Comment faire / comportement attendu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Recherche globale</strong></td>
+                  <td><span class="guide-kbd">⌘ K</span> (Mac) ou <span class="guide-kbd">Ctrl K</span> (Windows) : client, ville, téléphone, e-mail ou page.</td>
+                </tr>
+                <tr>
+                  <td><strong>Parler au copilote</strong></td>
+                  <td>Cliquez sur <strong>Parler à PASS1</strong> (bas gauche sur ordinateur, bouton micro central sur mobile).</td>
+                </tr>
+                <tr>
+                  <td><strong>Quota quotidien copilote</strong></td>
+                  <td>Plafond par défaut de <strong>200 tours agent / jour</strong> et 12 appels d’outils par tour. Aucun outil hôte (système/fichiers locaux) n’est accessible.</td>
+                </tr>
+                <tr>
+                  <td><strong>Coupure réseau en visite</strong></td>
+                  <td>Restez sur l’onglet ouvert, saisissez vos notes puis cliquez sur <strong>Traiter mon débrief</strong> une fois le réseau revenu.</td>
+                </tr>
+                <tr>
+                  <td><strong>Un e-mail ne part pas</strong></td>
+                  <td>Vérifiez <em>Aujourd’hui → À valider</em> : tout envoi par le copilote exige une approbation humaine SHA-256 non expirée.</td>
+                </tr>
+                <tr>
+                  <td><strong>Protection &amp; RGPD</strong></td>
+                  <td>Ouvrez <em>Réglages → Confidentialité</em> pour gérer vos préférences ; les données sont cloisonnées par agence et conseiller sur PostgreSQL.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="guide-footer">
+      <div class="guide-footer__row">
+        <span>&copy; 2026 PASS FORMATION · PASS1</span>
+        <div class="guide-footer__links">
+          <a href="index.html">Présentation</a>
+          <a href="index.html#pilote">Demander un pilote</a>
+          <a href="privacy.html">Confidentialité</a>
+          <a href="terms.html">Conditions</a>
+          <a href="https://github.com/craigbarns/PASS1" target="_blank" rel="noopener">GitHub PASS1</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</main>
+<script type="module" src="assets/motion/motion.js"></script>
+</body>
+</html>

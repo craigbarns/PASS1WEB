@@ -10,6 +10,7 @@
 
 	header /assets/* Cache-Control "public, max-age=3600"
 	header /captures/* Cache-Control "public, max-age=86400"
+	header /video/* Cache-Control "public, max-age=86400"
 	header {
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin

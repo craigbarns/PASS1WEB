@@ -12,6 +12,10 @@
 <meta property="og:image" content="https://web-production-15dd9981.up.railway.app/share.jpg">
 <meta property="og:url" content="https://web-production-15dd9981.up.railway.app/">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:video" content="https://web-production-15dd9981.up.railway.app/video/pass1-presentation-1080.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f6f7f4">
 <link rel="canonical" href="https://web-production-15dd9981.up.railway.app/">
@@ -173,6 +177,11 @@
   }
   /* Titre d'accueil plus long (copilote + formation continue) : plus large, sur deux lignes */
   @media (min-width: 1024px) { .hero--centred .hero__c { max-width: 1080px; } .hero--centred #hero-h { max-width: 1080px; font-size: clamp(48px, 4.4vw, 64px); } .hero--centred .hero__lead { max-width: 680px; margin-inline: auto; } }
+  /* Vidéo de présentation : 16:9, tient dans un écran sous son titre */
+  #video .p1-video { margin-top: var(--s-6); width: min(100%, calc((100svh - 330px) * 16 / 9)); min-width: min(100%, 640px); margin-inline: auto; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: #0f2d24; box-shadow: 0 24px 60px -28px rgba(15, 45, 36, .55); }
+  #video .p1-video video { width: 100%; height: 100%; object-fit: cover; }
+  main > section#video { height: auto; min-height: 0; }
+  .btn .p1-play { width: 14px; height: 14px; margin-right: 8px; }
   /* Honeypot anti-spam : hors écran, jamais vu ni atteint au clavier */
   .p1-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   /* « Se connecter » : dans les actions sur grand écran, dans le menu sur mobile */
@@ -370,7 +379,7 @@
           <p class="hero__lead">Dictez votre débrief en sortant du rendez-vous : PASS1 met à jour la fiche, programme vos relances et prépare l’e-mail de suivi. Puis il vous entraîne sur les objections que vous venez d’entendre, pour progresser à chaque rendez-vous.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="https://pass1-app-production.up.railway.app/">Créer mon compte<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-            <a class="btn btn--secondary" href="#pilote">Équiper mon agence</a>
+            <a class="btn btn--secondary" href="#video"><svg class="p1-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg>Voir la vidéo · 48 s</a>
           </div>
         </div>
         <div class="hero__window" data-fx="silk-folds" data-fx-seed="17" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#13261f","accent":"#6c8e63"}' data-fx-params='{"tone":1,"folds":0.55,"sheen":0.55,"speed":0.03,"calm":0.55,"calmX":0.5,"calmY":0.85}' data-ui-pause-host role="img" aria-label="Exemple : un agent dicte son débrief, PASS1 met à jour la fiche, programme trois relances et prépare l’e-mail de suivi à relire">
@@ -397,6 +406,29 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1b. VIDÉO DE PRÉSENTATION (#video) -->
+  <section class="section" id="video" aria-labelledby="video-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-6">
+          <h2 id="video-h">PASS1 en 48 secondes. <span class="muted">Du rendez-vous à l’entraînement.</span></h2>
+        </div>
+        <div class="span-5 start-8 stack-4">
+          <p class="t-lead">Une vendeuse hésite sur l’exclusivité. Vous dictez vos notes : la fiche, les relances et l’e-mail sont prêts. Puis vous vous entraînez à lui répondre.</p>
+        </div>
+      </div>
+      <div class="p1-video">
+        <video controls playsinline preload="none" poster="video/pass1-presentation-poster.jpg" width="1920" height="1080"
+          aria-label="Vidéo de présentation de PASS1 (48 secondes, sous-titrée en français)">
+          <source src="video/pass1-presentation-720.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="video/pass1-presentation-1080.mp4" type="video/mp4">
+          <track kind="subtitles" src="video/pass1-presentation.fr.vtt" srclang="fr" label="Français">
+          <a href="video/pass1-presentation-1080.mp4">Télécharger la vidéo de présentation de PASS1</a>
+        </video>
       </div>
     </div>
   </section>

@@ -117,6 +117,10 @@ main.guide-page { padding: calc(var(--nav) + var(--s-7)) 0 var(--s-9); }
   .guide-sec { break-inside: avoid; }
   body { background: #ffffff; color: #111111; }
 }
+.guide-video { margin: 0 0 var(--s-7); max-width: 960px; }
+.guide-video video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--r-lg); background: #0f2d24; }
+.guide-video figcaption { margin-top: var(--s-2); font-size: var(--t-small); color: var(--muted, inherit); }
+@media print { .guide-video { display: none; } }
 </style>
 </head>
 <body>
@@ -149,6 +153,17 @@ main.guide-page { padding: calc(var(--nav) + var(--s-7)) 0 var(--s-9); }
         <button class="btn btn--secondary" type="button" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
       </div>
     </div>
+
+    <figure class="guide-video">
+      <video controls playsinline preload="none" poster="video/pass1-presentation-poster.jpg" width="1920" height="1080"
+        aria-label="Vidéo de présentation de PASS1 (48 secondes, sous-titrée en français)">
+        <source src="video/pass1-presentation-720.mp4" type="video/mp4" media="(max-width: 900px)">
+        <source src="video/pass1-presentation-1080.mp4" type="video/mp4">
+        <track kind="subtitles" src="video/pass1-presentation.fr.vtt" srclang="fr" label="Français">
+        <a href="video/pass1-presentation-1080.mp4">Télécharger la vidéo de présentation de PASS1</a>
+      </video>
+      <figcaption>PASS1 en 48 secondes : débrief dicté, fiche et relances, e-mail de suivi, puis entraînement sur l’objection du vendeur.</figcaption>
+    </figure>
 
     <div class="guide-layout">
       <nav class="guide-toc" aria-label="Sommaire du guide">

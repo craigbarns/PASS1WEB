@@ -2,7 +2,8 @@ FROM caddy:2-alpine
 
 WORKDIR /srv
 
-COPY index.html guide.html privacy.html terms.html favicon.svg share.jpg ./
+COPY *.html favicon.svg share.jpg ./
 COPY captures ./captures
+COPY video ./video
 COPY assets ./assets
 COPY Caddyfile /etc/caddy/Caddyfile

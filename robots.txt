@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /assets/
 
-Sitemap: https://web-production-15dd9981.up.railway.app/sitemap.xml
+Sitemap: https://www.pass1.fr/sitemap.xml

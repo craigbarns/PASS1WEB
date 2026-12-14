@@ -3,8 +3,8 @@
    Rien n'est stocké dans le navigateur ; le serveur ne garde que des compteurs par jour.
    Respecte « Ne pas suivre » et Global Privacy Control. */
 (function () {
-  var ENDPOINT = 'https://pass1-app-production.up.railway.app/api/public/site-events';
-  var APP = 'pass1-app-production.up.railway.app';
+  var ENDPOINT = 'https://app.pass1.fr/api/public/site-events';
+  var APP = 'app.pass1.fr';
   if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
   if (/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)) return;
   var page = /guide/.test(location.pathname) ? 'guide' : (location.pathname === '/' || /index/.test(location.pathname) ? 'accueil' : '');

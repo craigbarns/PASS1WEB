@@ -6,6 +6,10 @@
 :{$PORT:8080} {
 	root * /srv
 	encode zstd gzip
+	# Ancienne adresse Railway : tout part vers l'adresse officielle.
+	@old host web-production-15dd9981.up.railway.app
+	redir @old https://www.pass1.fr{uri} 301
+
 	# Pages de travail du système de design : jamais servies.
 	@lab path_regexp ^/assets/.*\.html$
 	respond @lab 404

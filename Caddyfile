@@ -6,6 +6,10 @@
 :{$PORT:8080} {
 	root * /srv
 	encode zstd gzip
+	# Pages de travail du système de design : jamais servies.
+	@lab path_regexp ^/assets/.*\.html$
+	respond @lab 404
+
 	file_server
 
 	header /assets/* Cache-Control "public, max-age=3600"
